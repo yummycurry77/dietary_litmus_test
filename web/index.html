@@ -41,7 +41,7 @@
       <section class="dashboard-head">
         <div>
           <p class="section-kicker">營養儀表板</p>
-          <h2 id="periodTitle">本週概況</h2>
+          <h2 id="periodTitle">最近 7 天概況</h2>
         </div>
         <div class="period-tabs" role="tablist" aria-label="報告期間">
           <button class="period-tab active" role="tab" aria-selected="true" data-period="day">今日</button>
@@ -102,7 +102,7 @@
 
     <dialog id="manualDialog">
       <form method="dialog" id="manualForm" class="manual-form">
-        <div class="panel-title-row"><div><p class="section-kicker">手動輸入</p><h3>新增一筆飲食</h3></div><button type="button" class="close-button" id="manualClose">×</button></div>
+        <div class="panel-title-row"><div><p class="section-kicker">手動輸入</p><h3>新增一筆飲食</h3></div><button type="button" aria-label="關閉手動輸入視窗" class="close-button" id="manualClose">×</button></div>
         <label>品項名稱<input name="item_name" required placeholder="例如：全麥堅果吐司" /></label><label>份量說明（選填）<input name="portion" placeholder="例如：1 盒、半杯、吃完整份" /></label>
         <div class="form-row"><label>餐別<select name="meal_type"><option>早餐</option><option>午餐</option><option>晚餐</option><option>點心</option><option>飲料</option></select></label><label>日期<input name="date" type="date" required /></label></div>
         <div class="form-row"><label>熱量 kcal（選填）<input name="kcal" type="number" min="0" placeholder="不知道可先留白" /></label><label>總糖 g（選填）<input name="sugar_g" type="number" min="0" placeholder="不知道可先留白" /></label></div>
@@ -114,7 +114,7 @@
     </dialog>
     <dialog id="photoDialog">
       <form method="dialog" id="photoForm" class="manual-form">
-        <div class="panel-title-row"><div><p class="section-kicker">AI 圖片分析</p><h3>確認分析結果</h3></div><button type="button" class="close-button" id="photoClose">×</button></div>
+        <div class="panel-title-row"><div><p class="section-kicker">AI 圖片分析</p><h3>確認分析結果</h3></div><button type="button" aria-label="關閉圖片分析視窗" class="close-button" id="photoClose">×</button></div>
         <img id="photoPreview" class="photo-preview" alt="待確認的食物照片" />
         <p id="photoStatus" class="dialog-copy">支援食物、飲料和營養標示照片。照片會送到 AI 分析服務，請確認份量與數字後再加入。</p><p id="photoMeta" class="photo-meta"></p>
         <label>品項名稱<input name="item_name" required placeholder="例如：全麥堅果吐司" /></label><label>份量說明（選填）<input name="portion" placeholder="例如：1 盒、半杯、吃完整份" /></label>
