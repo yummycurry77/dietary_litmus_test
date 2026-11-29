@@ -68,19 +68,18 @@
       </section>
 
       <section class="content-grid">
-        <article class="panel chart-panel">
+        <article class="panel chart-panel daily-panel">
           <div class="panel-title-row">
-            <div><p class="section-kicker">每天吃得多少</p><h3>每日熱量與糖分變化</h3><p class="chart-explanation">綠柱是熱量 kcal，黃柱是糖分 g，兩種數值各自看高低，並以你的每日建議量作比較。</p></div>
-            <span class="status-pill">對照每日建議</span>
+            <div><p class="section-kicker">每天一眼看懂</p><h3>每日飲食檢查站</h3><p class="chart-explanation">每張卡片是一天，進度條直接和你的每日建議量比較。</p></div>
+            <span class="status-pill">點卡片看數字</span>
           </div>
-          <div class="chart" id="trendChart" aria-label="熱量與糖分趨勢圖"></div>
-          <div class="legend"><span><i class="dot kcal"></i>熱量 kcal</span><span><i class="dot sugar"></i>糖分 g</span></div>
+          <div class="daily-cards" id="trendChart" aria-label="每日熱量與糖分卡片"></div>
         </article>
 
         <article class="panel pfc-panel">
-          <div class="panel-title-row"><div><p class="section-kicker">營養分配</p><h3>蛋白質、脂肪、碳水比例</h3><p class="chart-explanation">把三大營養素換算成熱量後比較，合計固定為 100%。</p></div></div>
+          <div class="panel-title-row"><div><p class="section-kicker">今天的營養配方</p><h3>三大營養素怎麼分配</h3><p class="chart-explanation">把蛋白質、脂肪、碳水換算成熱量後，看它們各佔幾成。</p></div></div>
           <div class="pfc-visual"><div class="donut" id="donut"><span id="pfcTotal">100%</span></div><div class="pfc-list" id="pfcList"></div></div>
-          <p class="pfc-reference">一般參考範圍：蛋白質 15–25%、脂肪 20–35%、碳水 45–65%。你的目標會依身體指數和目標調整。</p>
+          <p class="pfc-reference">參考方向：蛋白質 15–25%、脂肪 20–35%、碳水 45–65%。比例合計一定是 100%。</p>
         </article>
       </section>
 
