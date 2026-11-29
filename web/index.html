@@ -37,6 +37,7 @@
         <input id="galleryInput" type="file" accept="image/*" hidden />
       </section>
 
+      <div class="overview-block">
       <section class="dashboard-head">
         <div>
           <p class="section-kicker">營養儀表板</p>
@@ -52,32 +53,33 @@
       <section class="recommendation-strip" id="recommendationStrip"></section>
 
       <section class="metric-grid" id="metricGrid"></section>
+      </div>
+
+      <section class="content-grid priority-grid">
+        <article class="panel records-panel">
+          <div class="panel-title-row"><div><p class="section-kicker">最近吃了什麼</p><h3>最近飲食紀錄</h3></div><button class="text-button" id="clearButton">清除紀錄</button></div>
+          <div id="recordsList" class="records-list"></div>
+        </article>
+        <article class="panel insight-panel">
+          <div class="panel-title-row"><div><p class="section-kicker">為你整理</p><h3>這幾天可以怎麼吃</h3></div><button class="button button-secondary insight-ai-button" id="insightAiButton">AI 分析近三天</button></div>
+          <p class="dialog-copy" id="insightAiStatus">先記錄三天飲食，AI 會依照你的建議攝取量提供更貼近生活的替換與加購建議。</p>
+          <div id="insightList" class="insight-list"></div>
+        </article>
+      </section>
 
       <section class="content-grid">
         <article class="panel chart-panel">
           <div class="panel-title-row">
-            <div><p class="section-kicker">攝取趨勢</p><h3>熱量與糖分</h3></div>
-            <span class="status-pill">資料已標準化</span>
+            <div><p class="section-kicker">每天吃得多少</p><h3>每日熱量與糖分變化</h3></div>
+            <span class="status-pill">越高越需要留意</span>
           </div>
           <div class="chart" id="trendChart" aria-label="熱量與糖分趨勢圖"></div>
           <div class="legend"><span><i class="dot kcal"></i>熱量 kcal</span><span><i class="dot sugar"></i>糖分 g</span></div>
         </article>
 
         <article class="panel pfc-panel">
-          <div class="panel-title-row"><div><p class="section-kicker">營養結構</p><h3>PFC 比例</h3></div></div>
+          <div class="panel-title-row"><div><p class="section-kicker">營養分配</p><h3>蛋白質、脂肪、碳水比例</h3></div></div>
           <div class="pfc-visual"><div class="donut" id="donut"><span id="pfcTotal">100%</span></div><div class="pfc-list" id="pfcList"></div></div>
-        </article>
-      </section>
-
-      <section class="content-grid lower-grid">
-        <article class="panel records-panel">
-          <div class="panel-title-row"><div><p class="section-kicker">最近紀錄</p><h3>已確認的飲食</h3></div><button class="text-button" id="clearButton">清除目前紀錄</button></div>
-          <div id="recordsList" class="records-list"></div>
-        </article>
-        <article class="panel insight-panel">
-          <p class="section-kicker">個人化洞察</p>
-          <h3>營養缺口與個人化建議</h3>
-          <div id="insightList" class="insight-list"></div>
         </article>
       </section>
 

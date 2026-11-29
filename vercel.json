@@ -1,6 +1,7 @@
 {
   "functions": {
-    "api/analyze-image.js": { "maxDuration": 60, "memory": 1024 }
+    "api/analyze-image.js": { "maxDuration": 60, "memory": 1024 },
+    "api/personalized-insight.js": { "maxDuration": 60, "memory": 1024 }
   },
   "rewrites": [
     { "source": "/", "destination": "/web/index.html" },

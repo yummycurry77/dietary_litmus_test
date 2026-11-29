@@ -14,8 +14,10 @@ const recordsKey = 'dietary-litmus-records';
 let records = JSON.parse(localStorage.getItem(recordsKey) || '[]'); let period = 'week';
 const profileKey = 'dietary-litmus-profile';
 let profile = JSON.parse(localStorage.getItem(profileKey) || 'null');
+let aiInsight = null;
 const $ = (selector) => document.querySelector(selector);
 const sum = (rows, key) => rows.reduce((total, row) => total + Number(row[key] || 0), 0);
+const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, (character) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[character]));
 const todayISO = () => new Date().toISOString().slice(0, 10);
 const saveRecords = () => localStorage.setItem(recordsKey, JSON.stringify(records));
 const parseCSVLine = (line) => { const cells=[]; let cell=''; let quoted=false; for(let i=0;i<line.length;i+=1){ const ch=line[i]; if(ch==='"' && line[i+1]==='"'){cell+='"';i+=1;} else if(ch==='"'){quoted=!quoted;} else if(ch===','&&!quoted){cells.push(cell.trim());cell='';} else cell+=ch; } cells.push(cell.trim()); return cells; };
@@ -37,7 +39,10 @@ function render() {
   if (avgVeg < 1.5) gapCards.push(`<div class="insight gap"><strong>蔬菜份量偏少</strong><p>目前平均 ${avgVeg.toFixed(1)}份，建議每餐補一份深色蔬菜。</p><span class="insight-meta">外食時可把炸物便當換成雞胸沙拉盒或加點燙青菜。</span></div>`);
   if (warning) gapCards.push('<div class="insight gap"><strong>含糖飲料偏多</strong><p>最近有幾天糖分超過示範門檻，先從半糖改無糖最容易執行。</p><span class="insight-meta">保留你習慣的茶飲，只先調整甜度和加料。</span></div>');
   if (!gapCards.length) gapCards.push('<div class="insight good"><strong>目前營養結構穩定</strong><p>先維持紀錄，累積更多資料後會提供更精準的個人化建議。</p></div>');
-  $('#insightList').innerHTML = gapCards.join('');
+  if (aiInsight) {
+    const list = (items) => items.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    $('#insightList').innerHTML = `<div class="insight ai-insight"><strong>${escapeHtml(aiInsight.summary)}</strong><p>最近三天需要留意</p><ul>${list(aiInsight.gaps)}</ul>${aiInsight.swaps.length ? `<p class="insight-subtitle">可以替換</p><ul>${list(aiInsight.swaps)}</ul>` : ''}${aiInsight.add_ons.length ? `<p class="insight-subtitle">可以加買</p><ul>${list(aiInsight.add_ons)}</ul>` : ''}<span class="insight-meta">下一步：${escapeHtml(aiInsight.next_step)}</span></div>`;
+  } else $('#insightList').innerHTML = gapCards.join('');
 }
 function calculateTargets(data) {
   const bmr = 10*data.weight_kg + 6.25*data.height_cm - 5*data.age + (data.sex === 'male' ? 5 : -161);
@@ -62,6 +67,7 @@ document.querySelectorAll('.period-tab').forEach(button=>button.addEventListener
 const numericRecord = (data, source_type, confidence=1) => ({...data, source_type, confidence, user_confirmed:true, kcal:Number(data.kcal||0), sugar_g:Number(data.sugar_g||0), protein_g:Number(data.protein_g||0), fat_g:Number(data.fat_g||0), carbs_g:Number(data.carbs_g||0), fiber_g:Number(data.fiber_g||0), vegetable_servings:Number(data.vegetable_servings||0)});
 $('#manualForm').addEventListener('submit',(event)=>{ event.preventDefault(); const data=Object.fromEntries(new FormData(event.target)); records.push(numericRecord(data,'manual')); saveRecords(); $('#manualDialog').close(); render(); });
 $('#photoForm').addEventListener('submit',(event)=>{ event.preventDefault(); const data=Object.fromEntries(new FormData(event.target)); records.push(numericRecord(data,'ai_image',Number(event.target.dataset.confidence||0))); saveRecords(); $('#photoDialog').close(); $('#photoInput').value=''; render(); });
+$('#insightAiButton').addEventListener('click',async()=>{ const status=$('#insightAiStatus'); const dates=[...new Set(records.map(row=>row.date).filter(Boolean))].sort().slice(-3); const recent=records.filter(row=>dates.includes(row.date)).map(({date,meal_type,item_name,kcal,protein_g,fat_g,carbs_g,sugar_g,fiber_g,vegetable_servings})=>({date,meal_type,item_name,kcal,protein_g,fat_g,carbs_g,sugar_g,fiber_g,vegetable_servings})); if(!profile){status.textContent='請先完成身體指數設定，AI 才能比較你的每日建議量。';return;} if(recent.length===0){status.textContent='目前還沒有飲食紀錄，請先拍照或手動新增。';return;} status.textContent='正在分析最近三天飲食，請稍候。'; try { const response=await fetch('/api/personalized-insight',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({targets:calculateTargets(profile),records:recent})}); const result=await response.json(); if(!response.ok)throw new Error(result.error||'AI 分析失敗'); aiInsight=result; status.textContent='AI 已根據最近三天紀錄完成建議。'; render(); } catch(error) { status.textContent=`AI 分析目前無法完成（${error.message}）。`; } });
 $('#csvInput').addEventListener('change',(event)=>{ const file=event.target.files[0]; if(!file)return; const reader=new FileReader(); reader.onload=()=>{ const lines=String(reader.result).split(/\r?\n/).filter(Boolean); if(lines.length<2){alert('CSV 沒有可讀取的資料列。');return;} const headers=parseCSVLine(lines.shift()).map(h=>h.replace(/^﻿/,'')); const imported=lines.map(line=>{const values=parseCSVLine(line); const row=Object.fromEntries(headers.map((h,i)=>[h,values[i]??''])); return numericRecord({date:row.date||todayISO(),meal_type:row.meal_type||'其他',item_name:row.item_name||'未命名品項',kcal:row.kcal||row.actual_kcal,protein_g:row.protein_g||row.actual_protein_g,fat_g:row.fat_g||row.actual_fat_g,carbs_g:row.carbs_g||row.actual_carbs_g,sugar_g:row.sugar_g||row.actual_sugar_g,fiber_g:row.fiber_g,vegetable_servings:row.vegetable_servings},'csv');}); records.push(...imported); saveRecords(); render(); alert(`已匯入 ${imported.length} 筆飲食紀錄。`); }; reader.readAsText(file,'UTF-8'); event.target.value=''; });
 $('#profileButton').addEventListener('click',()=>openProfile());
 $('#profileForm').addEventListener('submit',(event)=>{ event.preventDefault(); const data=Object.fromEntries(new FormData(event.target)); data.height_cm=Number(data.height_cm); data.weight_kg=Number(data.weight_kg); data.age=Number(data.age); profile=data; localStorage.setItem(profileKey,JSON.stringify(profile)); $('#profileDialog').close(); $('#profileName').textContent=`${profile.height_cm}cm／${profile.weight_kg}kg`; render(); });
