@@ -2,7 +2,7 @@ const MAX_IMAGE_CHARS = 8_000_000;
 const ALLOWED_IMAGE_TYPES = new Set(['jpeg', 'jpg', 'png', 'webp', 'gif']);
 const CGU_BASE_URL = (process.env.CGU_BASE_URL || 'https://air.cgu.edu.tw/cgullmapi/v1').replace(/\/$/, '');
 const CGU_API_KEY = process.env.CGU_API_KEY;
-const CGU_VISION_MODEL = process.env.CGU_VISION_MODEL || 'gpt-4o-mini';
+const CGU_VISION_MODEL = process.env.CGU_VISION_MODEL || 'gpt-6.1-terra';
 
 const send = (res, status, body) => {
   res.statusCode = status;

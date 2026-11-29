@@ -41,7 +41,7 @@ python -m http.server 8000 --directory web
 
 repository 已附上 Vercel Node serverless function：`api/analyze-image.js`。Vercel 設定同時把根路徑導向 `web/`，因此部署完成後網站與圖片 API 會使用同一個網址。部署時在 Vercel 專案設定：
 
-1. 將 `CGU_API_KEY` 設為長庚大學 Mercury API 金鑰。API 位址預設為 `https://air.cgu.edu.tw/cgullmapi/v1`，可用 `CGU_BASE_URL` 覆寫。請依學校 `/models` 清單設定可用的視覺模型到 `CGU_VISION_MODEL`，例如 `gpt-4o-mini`，也可設定 `ALLOWED_ORIGIN`。
+1. 將 `CGU_API_KEY` 設為長庚大學 Mercury API 金鑰。API 位址預設為 `https://air.cgu.edu.tw/cgullmapi/v1`，可用 `CGU_BASE_URL` 覆寫。`CGU_VISION_MODEL` 建議設定為 `gpt-6.1-terra`，也可設定 `ALLOWED_ORIGIN`。
 2. 部署 repository 根目錄，確認 `/api/analyze-image` 可用。
 3. 使用 Vercel 網址開啟網站。前端會自動使用同源的 `/api/analyze-image`，不需要修改 `web/app.js`。
 
