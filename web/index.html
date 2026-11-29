@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="cute-food food-left" aria-hidden="true">🍙</div><div class="cute-food food-right" aria-hidden="true">🥦</div>
     <main class="app-shell">
       <header class="hero">
         <div>
@@ -53,7 +54,8 @@
 
       <section class="content-grid priority-grid">
         <article class="panel records-panel">
-          <div class="panel-title-row"><div><p class="section-kicker">最近吃了什麼</p><h3>最近飲食紀錄</h3></div></div>
+          <div class="panel-title-row"><div><p class="section-kicker">最近吃了什麼</p><h3>最近七天飲食</h3></div></div>
+          <div class="records-week-nav"><button class="week-nav-button" id="previousRecordsWeek">‹ 上一週</button><span id="recordsWeekLabel">最近七天</span><button class="week-nav-button" id="nextRecordsWeek">下一週 ›</button></div>
           <div id="recordsList" class="records-list"></div>
         </article>
         <article class="panel insight-panel">
