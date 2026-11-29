@@ -35,6 +35,7 @@
         <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
         <input id="galleryInput" type="file" accept="image/*" hidden />
       </section>
+      <section class="empty-state" id="emptyState" hidden><div class="empty-mascot">🍱</div><div><h2>先記錄今天的第一餐</h2><p>拍一張食物或營養標示，AI 會先幫你整理，確認後才會加入紀錄。</p></div><button class="button button-primary" id="emptyPhotoButton">開始拍照</button></section>
 
       <div class="overview-block">
       <section class="dashboard-head">
@@ -43,9 +44,9 @@
           <h2 id="periodTitle">本週概況</h2>
         </div>
         <div class="period-tabs" role="tablist" aria-label="報告期間">
-          <button class="period-tab active" data-period="day">今日</button>
-          <button class="period-tab" data-period="week">本週</button>
-          <button class="period-tab" data-period="month">本月</button>
+          <button class="period-tab active" role="tab" aria-selected="true" data-period="day">今日</button>
+          <button class="period-tab" role="tab" aria-selected="false" data-period="week">最近 7 天</button>
+          <button class="period-tab" role="tab" aria-selected="false" data-period="month">最近 30 天</button>
         </div>
         <button class="profile-chip" id="profileButton"><span class="profile-avatar">身</span><span><b id="profileName">我的檔案</b><small>編輯身體指數</small></span></button>
       </section>
@@ -83,27 +84,28 @@
         </article>
       </section>
 
-      <footer><button class="demo-link" id="demoButton">載入網紅飲食示範資料</button><span>示範案例僅供展示，正式使用請從拍照或手動輸入開始。</span><button class="danger-link" id="clearButton">清除所有紀錄</button></footer>
+      <div class="mobile-add-bar"><button class="button button-primary" id="mobilePhotoButton">＋ 拍照記錄今天這一餐</button></div>
+      <footer><button class="demo-link" id="demoButton">載入 30 天示範資料</button><span>示範案例僅供展示，正式使用請從拍照或手動輸入開始。</span><button class="danger-link" id="clearButton">清除所有紀錄</button></footer>
     </main>
 
     <dialog id="profileDialog">
       <form method="dialog" id="profileForm" class="manual-form profile-form">
-        <div class="panel-title-row"><div><p class="section-kicker">第一次設定</p><h3>先建立你的身體指數</h3></div><button type="button" class="close-button" id="profileClose">×</button></div>
-        <p class="dialog-copy">身高和體重是必要資料；其他欄位能讓每日建議更貼近你的狀況。資料只保存在這個瀏覽器。</p>
+        <div class="panel-title-row"><div><p class="section-kicker">第一次設定</p><h3>先建立你的身體指數</h3></div><button type="button" aria-label="關閉身體資料視窗" class="close-button" id="profileClose">×</button></div>
+        <p class="dialog-copy">填寫後才能估算每日建議量。你也可以先拍照或手動記錄，之後再補充。資料只保存在這個瀏覽器。</p>
         <div class="form-row"><label>身高 cm<input name="height_cm" type="number" min="80" max="250" required placeholder="例如 165" /></label><label>體重 kg<input name="weight_kg" type="number" min="25" max="300" step="0.1" required placeholder="例如 60" /></label></div>
-        <div class="form-row"><label>年齡<input name="age" type="number" min="13" max="100" required placeholder="例如 25" /></label><label>生理性別<select name="sex" required><option value="female">女性</option><option value="male">男性</option></select></label></div>
+        <div class="form-row"><label>年齡<input name="age" type="number" min="13" max="100" required placeholder="例如 25" /></label><label>生理性別<select name="sex" required><option value="unknown">不提供，使用一般估算</option><option value="female">女性</option><option value="male">男性</option></select></label></div><p class="field-help">生理性別只用於估算基礎代謝率，也可以選擇不提供。</p>
         <label>平常活動量<select name="activity"><option value="1.2">久坐，少運動</option><option value="1.375">每週運動 1–3 天</option><option value="1.55">每週運動 3–5 天</option><option value="1.725">每週運動 6–7 天</option></select></label>
         <label>目前目標<select name="goal"><option value="maintain">維持體重</option><option value="lose">減脂</option><option value="gain">增加肌肉</option></select></label>
-        <button class="button button-primary full-button" value="default">儲存身體指數</button>
+        <button class="button button-primary full-button" value="default">儲存身體指數</button><button type="button" class="text-button profile-later" id="profileLater">先跳過，之後再設定</button>
       </form>
     </dialog>
 
     <dialog id="manualDialog">
       <form method="dialog" id="manualForm" class="manual-form">
         <div class="panel-title-row"><div><p class="section-kicker">手動輸入</p><h3>新增一筆飲食</h3></div><button type="button" class="close-button" id="manualClose">×</button></div>
-        <label>品項名稱<input name="item_name" required placeholder="例如：全麥堅果吐司" /></label>
+        <label>品項名稱<input name="item_name" required placeholder="例如：全麥堅果吐司" /></label><label>份量說明（選填）<input name="portion" placeholder="例如：1 盒、半杯、吃完整份" /></label>
         <div class="form-row"><label>餐別<select name="meal_type"><option>早餐</option><option>午餐</option><option>晚餐</option><option>點心</option><option>飲料</option></select></label><label>日期<input name="date" type="date" required /></label></div>
-        <div class="form-row"><label>熱量 kcal<input name="kcal" type="number" min="0" required /></label><label>糖分 g<input name="sugar_g" type="number" min="0" required /></label></div>
+        <div class="form-row"><label>熱量 kcal（選填）<input name="kcal" type="number" min="0" placeholder="不知道可先留白" /></label><label>總糖 g（選填）<input name="sugar_g" type="number" min="0" placeholder="不知道可先留白" /></label></div>
         <div class="form-row"><label>蛋白質 g<input name="protein_g" type="number" min="0" value="0" /></label><label>脂肪 g<input name="fat_g" type="number" min="0" value="0" /></label></div>
         <div class="form-row"><label>膳食纖維 g<input name="fiber_g" type="number" min="0" value="0" /></label><label>蔬菜份數<input name="vegetable_servings" type="number" min="0" value="0" /></label></div>
         <label>碳水化合物 g<input name="carbs_g" type="number" min="0" value="0" /></label>
@@ -114,14 +116,14 @@
       <form method="dialog" id="photoForm" class="manual-form">
         <div class="panel-title-row"><div><p class="section-kicker">AI 圖片分析</p><h3>確認分析結果</h3></div><button type="button" class="close-button" id="photoClose">×</button></div>
         <img id="photoPreview" class="photo-preview" alt="待確認的食物照片" />
-        <p id="photoStatus" class="dialog-copy">分析結果會先顯示在這裡，請確認後才會加入報表。</p>
-        <label>品項名稱<input name="item_name" required placeholder="例如：全麥堅果吐司" /></label>
+        <p id="photoStatus" class="dialog-copy">支援食物、飲料和營養標示照片。照片會送到 AI 分析服務，請確認份量與數字後再加入。</p><p id="photoMeta" class="photo-meta"></p>
+        <label>品項名稱<input name="item_name" required placeholder="例如：全麥堅果吐司" /></label><label>份量說明（選填）<input name="portion" placeholder="例如：1 盒、半杯、吃完整份" /></label>
         <div class="form-row"><label>餐別<select name="meal_type"><option>早餐</option><option>午餐</option><option>晚餐</option><option>點心</option><option>飲料</option></select></label><label>日期<input name="date" type="date" required /></label></div>
-        <div class="form-row"><label>熱量 kcal<input name="kcal" type="number" min="0" required /></label><label>糖分 g<input name="sugar_g" type="number" min="0" required /></label></div>
+        <div class="form-row"><label>熱量 kcal（可修正）<input name="kcal" type="number" min="0" placeholder="請確認或填寫" /></label><label>總糖 g（可修正）<input name="sugar_g" type="number" min="0" placeholder="請確認或填寫" /></label></div>
         <div class="form-row"><label>蛋白質 g<input name="protein_g" type="number" min="0" value="0" /></label><label>脂肪 g<input name="fat_g" type="number" min="0" value="0" /></label></div>
         <div class="form-row"><label>膳食纖維 g<input name="fiber_g" type="number" min="0" value="0" /></label><label>蔬菜份數<input name="vegetable_servings" type="number" min="0" value="0" /></label></div>
         <label>碳水化合物 g<input name="carbs_g" type="number" min="0" value="0" /></label>
-        <button class="button button-primary full-button" value="default">確認並加入報告</button>
+        <button type="button" class="button button-secondary full-button retry-button" id="photoRetry" hidden>重新分析照片</button><button class="button button-primary full-button" id="photoSubmitButton" value="default">確認並加入報告</button>
       </form>
     </dialog>
     <script src="app.js"></script>
