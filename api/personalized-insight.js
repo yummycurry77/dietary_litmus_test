@@ -38,8 +38,10 @@ module.exports = async (req, res) => {
       headers: { Authorization: `Bearer ${CGU_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: CGU_MODEL,
+        reasoning: { effort: 'low' },
         temperature: 0.2,
-        input: [{ role: 'user', content: [{ type: 'input_text', text: `你是台灣飲食紀錄分析助手。請依照使用者最近三天飲食和每日建議量，產出務實、具體、友善的繁體中文建議。請引用使用者常吃的品項做替換或加購，例如把常吃的便當、早餐店、麻辣鍋或手搖飲改成更容易執行的選擇。不要做醫療診斷，不要責備，不要捏造店家或精確營養數字。只回傳 JSON。\n資料：${JSON.stringify({targets: body.targets, records: body.records})}` }] }],
+        max_output_tokens: 380,
+        input: [{ role: 'user', content: [{ type: 'input_text', text: `你是台灣飲食紀錄助手。只根據提供的最近三天紀錄和每日建議量，寫非常精簡的繁體中文建議。只能引用資料中真的出現過的品項，不要猜測使用者平常喜歡吃什麼。summary 一句話，gaps 最多 2 項，swaps 最多 2 項，add_ons 最多 2 項，每項 25 字內，next_step 一句話。不要醫療診斷、責備、店家名稱或虛構數字。\n資料：${JSON.stringify({targets: body.targets, records: body.records})}` }] }],
         text: { format: { type: 'json_schema', name: 'personalized_insight', strict: true, schema } }
       })
     });

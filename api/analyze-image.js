@@ -62,10 +62,12 @@ module.exports = async (req, res) => {
       headers: { Authorization: `Bearer ${CGU_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: CGU_VISION_MODEL,
+        reasoning: { effort: 'low' },
         temperature: 0.1,
+        max_output_tokens: 450,
         input: [{ role: 'user', content: [
-          { type: 'input_text', text: '你是台灣飲食紀錄助手。請辨識照片中的主要食物或飲料；若看得到營養標示，優先使用標示數值並換算成照片中一份實際攝取量。若看不到標示，請依常見份量估算，並降低 confidence。只回傳符合 JSON schema 的資料，不要把估算值說成確定值。所有數值為非負數；notes 請說明是否讀到標示、估算依據與需要使用者確認的地方。這不是醫療診斷。' },
-          { type: 'input_image', image_url: body.image_data, detail: 'high' }
+          { type: 'input_text', text: '快速分析這張台灣食物或飲料照片。看得到營養標示就優先讀取並換算一份，看不到就用常見份量估算並降低 confidence。只回傳 JSON，notes 限 30 字內，說明是標示值或估算值。不要做醫療診斷。' },
+          { type: 'input_image', image_url: body.image_data, detail: 'low' }
         ] }],
         text: { format: { type: 'json_schema', name: 'nutrition_result', strict: true, schema } }
       })
