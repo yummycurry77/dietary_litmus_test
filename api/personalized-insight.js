@@ -16,12 +16,13 @@ const schema = {
   additionalProperties: false,
   properties: {
     summary: { type: 'string' },
+    reasons: { type: 'array', items: { type: 'string' } },
     gaps: { type: 'array', items: { type: 'string' } },
     swaps: { type: 'array', items: { type: 'string' } },
     add_ons: { type: 'array', items: { type: 'string' } },
     next_step: { type: 'string' }
   },
-  required: ['summary', 'gaps', 'swaps', 'add_ons', 'next_step']
+  required: ['summary', 'reasons', 'gaps', 'swaps', 'add_ons', 'next_step']
 };
 
 module.exports = async (req, res) => {
@@ -40,8 +41,8 @@ module.exports = async (req, res) => {
         model: CGU_MODEL,
         reasoning: { effort: 'low' },
         temperature: 0.2,
-        max_output_tokens: 380,
-        input: [{ role: 'user', content: [{ type: 'input_text', text: `你是台灣飲食紀錄助手。只根據提供的最近三天紀錄和每日建議量，寫非常精簡的繁體中文建議。只能引用資料中真的出現過的品項，不要猜測使用者平常喜歡吃什麼。summary 一句話，gaps 最多 2 項，swaps 最多 2 項，add_ons 最多 2 項，每項 25 字內，next_step 一句話。不要醫療診斷、責備、店家名稱或虛構數字。\n資料：${JSON.stringify({targets: body.targets, records: body.records})}` }] }],
+        max_output_tokens: 650,
+        input: [{ role: 'user', content: [{ type: 'input_text', text: `請根據最近三天飲食和每日建議量，寫一段有理由但容易閱讀的繁體中文建議。只能引用資料中真的出現過的品項，不要猜測使用者平常喜歡吃什麼。summary 一句話，reasons 最多 3 項，gaps 最多 2 項，swaps 最多 2 項，add_ons 最多 2 項，每項 40 字內，next_step 一句話。理由要指出是哪些紀錄或數值造成建議。不要醫療診斷、責備、店家名稱或虛構數字。\n資料：${JSON.stringify({targets: body.targets, records: body.records})}` }] }],
         text: { format: { type: 'json_schema', name: 'personalized_insight', strict: true, schema } }
       })
     });

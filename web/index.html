@@ -15,8 +15,6 @@
           <p class="hero-copy">把每天的超商與手搖飲，整理成看得懂、做得到的飲食建議。</p>
         </div>
         <div class="hero-actions">
-          <label class="button button-outline" for="csvInput">匯入 CSV</label>
-          <input id="csvInput" type="file" accept=".csv,text/csv" hidden />
         </div>
       </header>
 
@@ -50,14 +48,12 @@
         </div>
         <button class="profile-chip" id="profileButton"><span class="profile-avatar">身</span><span><b id="profileName">我的檔案</b><small>編輯身體指數</small></span></button>
       </section>
-      <section class="recommendation-strip" id="recommendationStrip"></section>
-
       <section class="metric-grid" id="metricGrid"></section>
       </div>
 
       <section class="content-grid priority-grid">
         <article class="panel records-panel">
-          <div class="panel-title-row"><div><p class="section-kicker">最近吃了什麼</p><h3>最近飲食紀錄</h3></div><button class="text-button" id="clearButton">清除紀錄</button></div>
+          <div class="panel-title-row"><div><p class="section-kicker">最近吃了什麼</p><h3>最近飲食紀錄</h3></div></div>
           <div id="recordsList" class="records-list"></div>
         </article>
         <article class="panel insight-panel">
@@ -76,14 +72,14 @@
           <div class="daily-cards" id="trendChart" aria-label="每日熱量與糖分卡片"></div>
         </article>
 
-        <article class="panel pfc-panel">
-          <div class="panel-title-row"><div><p class="section-kicker">今天的營養配方</p><h3>三大營養素怎麼分配</h3><p class="chart-explanation">把蛋白質、脂肪、碳水換算成熱量後，看它們各佔幾成。</p></div></div>
-          <div class="pfc-visual"><div class="donut" id="donut"><span id="pfcTotal">100%</span></div><div class="pfc-list" id="pfcList"></div></div>
-          <p class="pfc-reference">參考方向：蛋白質 15–25%、脂肪 20–35%、碳水 45–65%。比例合計一定是 100%。</p>
+        <article class="panel food-group-panel">
+          <div class="panel-title-row"><div><p class="section-kicker">吃得均不均衡</p><h3>六大類食物檢查</h3><p class="chart-explanation">依國民健康署六大類食物概念，從你已記錄的品項整理出每天的攝取線索。</p></div></div>
+          <div class="six-group-grid" id="sixGroupList"></div>
+          <p class="pfc-reference">這是飲食紀錄的估算提醒，不是醫療或營養診斷。沒有記錄不代表沒有吃，補充紀錄後會更準確。</p>
         </article>
       </section>
 
-      <footer><button class="demo-link" id="demoButton">載入網紅飲食示範資料</button><span>　示範案例僅供展示，正式使用請從拍照或手動輸入開始。</span></footer>
+      <footer><button class="demo-link" id="demoButton">載入網紅飲食示範資料</button><span>示範案例僅供展示，正式使用請從拍照或手動輸入開始。</span><button class="danger-link" id="clearButton">清除所有紀錄</button></footer>
     </main>
 
     <dialog id="profileDialog">
