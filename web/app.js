@@ -1,27 +1,15 @@
-const demoRecords = [
-  { date:'2026-11-10', meal_type:'早餐', item_name:'紐奧良風味鮮蔬烤雞三明治', kcal:248, protein_g:14.2, fat_g:7.5, carbs_g:31, sugar_g:4.2, fiber_g:2.8, vegetable_servings:0.5 },
-  { date:'2026-11-10', meal_type:'午餐', item_name:'健身 G 肉餐盒', kcal:512, protein_g:38.5, fat_g:11.2, carbs_g:64.3, sugar_g:3.5, fiber_g:4.2, vegetable_servings:1 },
-  { date:'2026-11-10', meal_type:'點心', item_name:'匠土司醇乳香土司', kcal:239, protein_g:7.8, fat_g:4.6, carbs_g:41.5, sugar_g:5.8, fiber_g:1.4, vegetable_servings:0 },
-  { date:'2026-11-10', meal_type:'飲料', item_name:'珍珠紅茶拿鐵（半糖大杯）', kcal:465, protein_g:6.2, fat_g:8.5, carbs_g:91, sugar_g:42, fiber_g:0, vegetable_servings:0 },
-  { date:'2026-11-11', meal_type:'早餐', item_name:'鮪魚御飯糰', kcal:215, protein_g:5.8, fat_g:4.2, carbs_g:38.5, sugar_g:1.5, fiber_g:1.2, vegetable_servings:0 },
-  { date:'2026-11-11', meal_type:'午餐', item_name:'舒肥嫩雞胸＋地瓜', kcal:392, protein_g:42.5, fat_g:2.1, carbs_g:44, sugar_g:9.1, fiber_g:5.4, vegetable_servings:0.5 },
-  { date:'2026-11-11', meal_type:'晚餐', item_name:'雙拼炸雞排便當', kcal:885, protein_g:32, fat_g:36.5, carbs_g:107, sugar_g:8.2, fiber_g:3.1, vegetable_servings:0.3 },
-  { date:'2026-11-11', meal_type:'飲料', item_name:'熟成紅茶（全糖大杯）', kcal:260, protein_g:0, fat_g:0, carbs_g:65, sugar_g:62, fiber_g:0, vegetable_servings:0 },
-  { date:'2026-11-12', meal_type:'早餐', item_name:'匠土司醇乳香土司', kcal:239, protein_g:7.8, fat_g:4.6, carbs_g:41.5, sugar_g:5.8, fiber_g:1.4, vegetable_servings:0 },
-  { date:'2026-11-12', meal_type:'午餐', item_name:'健身 G 肉餐盒', kcal:512, protein_g:38.5, fat_g:11.2, carbs_g:64.3, sugar_g:3.5, fiber_g:4.2, vegetable_servings:1 },
-  { date:'2026-11-12', meal_type:'晚餐', item_name:'無糖豆漿＋鮪魚御飯糰', kcal:395, protein_g:15.4, fat_g:8.4, carbs_g:41.9, sugar_g:2.3, fiber_g:2.6, vegetable_servings:0 },
-  { date:'2026-11-13', meal_type:'早餐', item_name:'光泉無加糖濃豆漿', kcal:206, protein_g:19.1, fat_g:9.8, carbs_g:10.5, sugar_g:2.3, fiber_g:1.5, vegetable_servings:0 },
-  { date:'2026-11-13', meal_type:'午餐', item_name:'泡菜豬肉鍋', kcal:348, protein_g:21.5, fat_g:14, carbs_g:34, sugar_g:6.5, fiber_g:4.8, vegetable_servings:1.5 },
-  { date:'2026-11-13', meal_type:'晚餐', item_name:'石安牧場溫泉蛋＋烤地瓜', kcal:283, protein_g:13.6, fat_g:5.5, carbs_g:30.2, sugar_g:8.9, fiber_g:4.2, vegetable_servings:0 },
-  { date:'2026-11-14', meal_type:'早餐', item_name:'堅果奶油吐司', kcal:318, protein_g:9.1, fat_g:12.4, carbs_g:43.5, sugar_g:9.6, fiber_g:3.8, vegetable_servings:0 },
-  { date:'2026-11-14', meal_type:'下午茶', item_name:'優多綠茶（半糖大杯）', kcal:310, protein_g:2.1, fat_g:0.5, carbs_g:74.5, sugar_g:51, fiber_g:0, vegetable_servings:0 },
-  { date:'2026-11-15', meal_type:'午餐', item_name:'雙拼炸雞排便當', kcal:885, protein_g:32, fat_g:36.5, carbs_g:107, sugar_g:8.2, fiber_g:3.1, vegetable_servings:0.3 },
-  { date:'2026-11-15', meal_type:'飲料', item_name:'芝芝金萱雙Q（微糖大杯）', kcal:438, protein_g:4.5, fat_g:12, carbs_g:78, sugar_g:44, fiber_g:0.5, vegetable_servings:0 },
-  { date:'2026-11-16', meal_type:'早餐', item_name:'全麥堅果吐司＋無糖豆漿', kcal:372, protein_g:22.1, fat_g:12.2, carbs_g:43.5, sugar_g:5.4, fiber_g:5.9, vegetable_servings:0 },
-  { date:'2026-11-16', meal_type:'午餐', item_name:'健身 G 肉餐盒', kcal:512, protein_g:38.5, fat_g:11.2, carbs_g:64.3, sugar_g:3.5, fiber_g:4.2, vegetable_servings:1 },
-  { date:'2026-11-16', meal_type:'下午茶', item_name:'四季春珍波椰（微糖大杯）', kcal:390, protein_g:1.2, fat_g:1.5, carbs_g:93, sugar_g:38.5, fiber_g:0.5, vegetable_servings:0 },
-  { date:'2026-11-16', meal_type:'晚餐', item_name:'雞胸沙拉盒', kcal:328, protein_g:31.2, fat_g:9.5, carbs_g:25.1, sugar_g:6.8, fiber_g:6.5, vegetable_servings:2 },
-];
+const demoRecords = Array.from({length:30}, (_, index) => {
+  const date = `2026-11-${String(index + 1).padStart(2, '0')}`;
+  const rows = [];
+  if (index % 5 === 0 || index === 27) rows.push({ date, meal_type:'早餐', item_name:'早餐吃到飽：炒蛋、培根、麵包與薯餅', kcal:1280 + (index % 3) * 180, protein_g:42 + (index % 4) * 5, fat_g:55 + (index % 3) * 8, carbs_g:138 + (index % 4) * 12, sugar_g:18 + (index % 3) * 5, fiber_g:4 + (index % 2), vegetable_servings:0.5 });
+  else rows.push({ date, meal_type:'早餐', item_name:index % 3 === 0 ? '火腿蛋吐司＋冰豆漿' : '鮪魚蛋餅＋無糖紅茶', kcal:index % 3 === 0 ? 620 : 470, protein_g:index % 3 === 0 ? 24 : 20, fat_g:index % 3 === 0 ? 23 : 16, carbs_g:index % 3 === 0 ? 72 : 54, sugar_g:index % 3 === 0 ? 15 : 5, fiber_g:2, vegetable_servings:0.2 });
+  if (index % 4 === 1 || index % 7 === 0) rows.push({ date, meal_type:'午餐', item_name:'便利商店雙主菜便當＋茶葉蛋', kcal:980 + (index % 3) * 120, protein_g:42, fat_g:38 + (index % 2) * 8, carbs_g:112, sugar_g:9, fiber_g:4, vegetable_servings:0.5 });
+  else rows.push({ date, meal_type:'午餐', item_name:index % 2 === 0 ? '排骨飯便當' : '牛肉麵加滷蛋', kcal:index % 2 === 0 ? 880 : 760, protein_g:32, fat_g:index % 2 === 0 ? 34 : 24, carbs_g:index % 2 === 0 ? 108 : 92, sugar_g:7, fiber_g:3, vegetable_servings:0.5 });
+  if (index % 6 === 2 || index % 6 === 5) rows.push({ date, meal_type:'晚餐', item_name:'鼎王麻辣鍋：豆腐、鴨血、肉片與白飯', kcal:1480 + (index % 3) * 230, protein_g:58 + (index % 2) * 10, fat_g:68 + (index % 3) * 12, carbs_g:128 + (index % 2) * 20, sugar_g:12, fiber_g:5, vegetable_servings:1 });
+  else rows.push({ date, meal_type:'晚餐', item_name:index % 3 === 0 ? '鹽酥雞＋滷味拼盤' : '雞腿便當加滷味', kcal:index % 3 === 0 ? 1180 : 1040, protein_g:38, fat_g:48, carbs_g:120, sugar_g:8, fiber_g:2, vegetable_servings:0.3 });
+  rows.push({ date, meal_type:'飲料', item_name:index % 5 === 3 ? '冰水一壺（無糖）' : index % 3 === 0 ? '全糖奶茶（大杯）' : '冰水一壺（無糖）', kcal:index % 5 === 3 || index % 3 !== 0 ? 0 : 420, protein_g:index % 3 === 0 ? 5 : 0, fat_g:index % 3 === 0 ? 8 : 0, carbs_g:index % 3 === 0 ? 78 : 0, sugar_g:index % 3 === 0 ? 58 : 0, fiber_g:0, vegetable_servings:0 });
+  return rows;
+}).flat();
 const recordsKey = 'dietary-litmus-records';
 let records = JSON.parse(localStorage.getItem(recordsKey) || '[]'); let period = 'week';
 const profileKey = 'dietary-litmus-profile';
@@ -58,7 +46,7 @@ function calculateTargets(data) {
   return { kcal, protein, fat, sugar };
 }
 function openProfile(fill = true) { const form = $('#profileForm'); if (fill && profile) Object.entries(profile).forEach(([key,value])=>{ if(form.elements[key]) form.elements[key].value=value; }); $('#profileDialog').showModal(); }
-$('#demoButton').addEventListener('click',()=>{ records=demoRecords.map(row=>({...row,source_type:'demo',user_confirmed:true})); saveRecords(); render(); });
+$('#demoButton').addEventListener('click',()=>{ records=demoRecords.map(row=>({...row,source_type:'demo_case',user_confirmed:true})); saveRecords(); period='month'; document.querySelectorAll('.period-tab').forEach(button=>button.classList.toggle('active',button.dataset.period==='month')); render(); });
 $('#clearButton').addEventListener('click',()=>{ records=[]; saveRecords(); render(); });
 $('#manualButton').addEventListener('click',()=>{ $('#manualForm').reset(); $('#manualForm input[name=date]').value=todayISO(); $('#manualDialog').showModal(); });
 $('#manualClose').addEventListener('click',()=>$('#manualDialog').close());
