@@ -1,0 +1,26 @@
+{
+  "note": "Skill router boundary aid, not a claim of automatic model trigger",
+  "cases": [
+    {
+      "case": "A",
+      "prompt": "請分析我這週的超商與飲料飲食紀錄 CSV，計算三大營養素並找出糖分超標項目。",
+      "expected_skill": true,
+      "contract_result": true,
+      "pass": true
+    },
+    {
+      "case": "B",
+      "prompt": "最近在減脂飲控，幫我檢查這份每天吃的東西清單，看熱量跟糖分有沒有爆表？",
+      "expected_skill": true,
+      "contract_result": true,
+      "pass": true
+    },
+    {
+      "case": "C",
+      "prompt": "推薦幾家台北車站附近好吃的拉麵店。",
+      "expected_skill": false,
+      "contract_result": false,
+      "pass": true
+    }
+  ]
+}

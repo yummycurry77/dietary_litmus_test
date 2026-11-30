@@ -6,7 +6,7 @@
 
 這個 Skill 協助外食與飲控族檢查超商鮮食、包裝飲品和手搖飲的營養攝取。它會先把不同標示單位換算成實際攝取量，再統計每日與每週的熱量、PFC 和糖分，最後用營養公式覆核資料是否合理。
 
-本專案處理的是可追溯的資料分析流程，不是醫療診斷，也不會在缺乏資料時自行捏造營養數字。
+本專案處理的是可追溯的資料分析流程，不是醫療診斷，也不會在缺乏資料時自行捏造營養數字。網站是這個 Skill 的操作展示層，核心評分內容仍以 `SKILL.md`、三個 Agent、資料合約、測試與輸出檔案為準。
 
 ## 三角色流程
 
@@ -27,7 +27,7 @@
 
 ## 網站原型
 
-網站原型位於 `web/`，目前可展示手動新增、相機／相簿照片輸入、日／最近 7 天／最近 30 天概況、最近 7 天紀錄切換、六大類食物檢查、單筆編輯刪除、飲食提醒分數與個人化建議。第一次開啟可以先記錄飲食，身體資料之後再設定。手機可按「拍照記錄」直接開啟相機，照片會先預覽並進入 AI 分析結果確認表單，確認後才加入報表；也可從相簿選擇照片。頁尾的示範案例是依早餐吃到飽、鼎王麻辣鍋、豆腐鴨血與冰水等描述製作的虛構情境，不代表任何真實人物的飲食紀錄。
+網站原型位於 `web/`，可展示手動新增、相機／相簿照片輸入、AI 結果確認與修正重跑、日／最近 7 天／最近 30 天概況、六大類食物檢查、單筆編輯刪除、飲食提醒分數、個人化建議和四位數跨裝置同步。網站資料在進入報表前由使用者確認，示範案例是虛構情境，不代表任何真實人物的飲食紀錄。
 
 未建立個人代碼時，飲食紀錄和身體指數會使用瀏覽器的 `localStorage` 保存。建立四位數個人代碼並完成 Supabase 設定後，資料會同步到雲端，手機與電腦可以載入同一份紀錄。
 
@@ -80,6 +80,14 @@ output/                          執行後產生的交接報告與圖表
 
 ## 最小重現流程
 
+完整三角色流程請直接執行：
+
+```powershell
+python scripts/run_skill.py
+```
+
+執行紀錄會寫入 `output/skill-run.log`，觸發邊界結果會寫入 `output/trigger-tests.json`，可用於測試報告與影片中的 Skill 啟動證據。`trigger-tests.json` 是規格邊界檢查，不冒充平台自動觸發紀錄。若要分別展示每個 Agent，再使用下列單步指令。
+
 在 repository 根目錄執行：
 
 ```powershell
@@ -90,13 +98,20 @@ python scripts/clean_data.py `
   --out-report output/agent1_quality_report.json
 ```
 
-目前 repository 內已有 Agent 1 的標準化腳本。Agent 2 和 Agent 3 的腳本完成後，會在相同的 `output/` 目錄交接結果，不改動 Agent 1 的輸出欄位。
+三個 Agent 在相同的 `output/` 目錄交接結果，不改動前一階段的輸出欄位。
 
 成員一可在 Agent 2 接手前執行合約檢查：
 
 ```powershell
 python scripts/validate_agent1_output.py
 ```
+
+### 作業交付物
+
+- Skill 壓縮檔：由 `python scripts/package_submission.py` 產生 `submission/dietary_litmus_test_skill.zip`。
+- PDF 測試報告：將 `test-report.md` 匯出為 PDF，保留 A／B／C 結果、執行證據、輸出檔案和失敗修正紀錄。
+- YouTube 影片與中文字幕：由組員四依 `submission.md` 補上連結和時間軸，本次不代拍影片。
+- AI Tutor：匯入影片與字幕後，補上兩題問答和影片時間點。
 
 ### 組員一目前已完成
 
@@ -107,6 +122,8 @@ python scripts/validate_agent1_output.py
 - 建立 A／B／C 測試模板與整合檢查清單。
 - 建立匿名資料檢查工具。
 - 定義網站的照片、影片、CSV 和手動輸入介面。
+- 建立 `scripts/run_skill.py`，固定觸發、三角色交接、品質檢查和匿名檢查順序。
+- 建立 `scripts/package_submission.py`，排除 `.git`、環境檔和快取後產生匿名 Skill ZIP。
 
 ### 組員一後續工作
 

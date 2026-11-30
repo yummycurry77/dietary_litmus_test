@@ -23,9 +23,9 @@
   -> 網站報告、測試紀錄與影片展示
 ```
 
-## 組員一：系統架構師與 GitHub 整合負責人
+## 組員一：Skill 架構師、產品整合與 GitHub 總負責人
 
-組員一負責定義規則，讓其他三人的成果可以互相接上，並負責最終整合、測試和交付。
+組員一負責把題目要求落成可觸發、可重現、可驗證的 Skill，並把網站、三個 Agent 和交付資料串成同一個版本。這是整合與驗收責任，工作量較高，包含核心 `SKILL.md`、資料合約、網站輸入邊界、端到端執行入口與最終交付。
 
 ### 具體工作
 
@@ -38,12 +38,14 @@
 7. 維護 A／B／C 測試紀錄，保留觸發證據和失敗修正紀錄。
 8. 確認影片、AI Tutor、程式碼和測試資料使用同一個版本。
 9. 執行匿名檢查和最終 ZIP 打包。
+10. 維護 `scripts/run_skill.py` 和 `scripts/package_submission.py`，保留 Skill 啟動與交接的執行證據。
+11. 整合網站的照片分析確認、手動輸入、編輯刪除與跨裝置同步，確保網站資料欄位能對應資料合約。
 
 ### 網站架構責任
 
-- OCR、手動輸入和 CSV 輸入都轉成同一種標準資料格式。
-- 每筆紀錄保存 `source_type`，例如 `ocr`、`manual`、`csv` 或 `database`。
-- OCR 結果在寫入前必須讓使用者確認。
+- AI 圖片分析、手動輸入和 CSV 輸入都轉成同一種標準資料格式。
+- 每筆紀錄保存 `source_type`，例如 `ai_image`、`manual`、`csv` 或 `database`。
+- AI 圖片分析結果在寫入前必須讓使用者確認，品名或份量有修正時可帶著提示重新分析。
 - 不確定的辨識值要有 `confidence` 或警示狀態。
 - 日、週、月報表都從同一批標準化紀錄產生。
 
@@ -60,6 +62,9 @@ INTEGRATION_CHECKLIST.md
 test-report.md
 scripts/validate_agent1_output.py
 scripts/check_anonymity.py
+scripts/run_skill.py
+scripts/package_submission.py
+DELIVERABLES.md
 ```
 
 ### 驗收條件
@@ -106,7 +111,7 @@ output/agent1_quality_report.json
 - Agent 1 合約驗證通過。
 - 每筆資料的來源可以追溯。
 
-## 組員三：資料分析師與 Agent 2 負責人
+## 組員三：資料分析師、Agent 2 與測試證據負責人
 
 組員三負責將 Agent 1 的標準化資料轉成每日、每週和每月的飲食分析與圖表。
 
@@ -121,7 +126,7 @@ output/agent1_quality_report.json
 7. 找出糖分超標日、熱量最高日和常吃品項。
 8. 產生個人化建議所需的常吃品項與類別摘要。
 9. 產生每日熱量／糖分趨勢圖和 PFC 圖表。
-10. 撰寫測試 A／B／C 的分析結果與執行證據。
+10. 撰寫測試 A／B／C 的分析結果與執行證據，和組員一共同確認 Skill 觸發邊界。
 
 ### 負責檔案
 
@@ -144,7 +149,7 @@ output/pfc_breakdown.png
 - 圖表有標題、座標軸、單位和日期。
 - 輸出符合 `DATA_CONTRACT.md`。
 
-## 組員四：品質覆核、個人化建議、影片與 AI Tutor 負責人
+## 組員四：Agent 3、品質覆核、個人化建議與展示交付負責人
 
 組員四負責 Agent 3、公式覆核、飲食替換建議、影片、字幕和 AI Tutor。
 
@@ -159,9 +164,9 @@ output/pfc_breakdown.png
 7. 建立 `references/smart_swap_guide.md`。
 8. 根據常吃品項和不足營養素提供替換建議。
 9. 建議要包含原品項、替代品、營養差異和來源。
-10. 錄製約 5 分鐘操作影片，展示實際資料、三角色流程和啟動證據。
-11. 製作同步中文字幕，確認影片不超過 6 分鐘。
-12. 建立 AI Tutor，測試至少 2 題能指向影片時間點的問題。
+10. 提供影片需要展示的 Agent 3 操作畫面、講解重點和時間軸素材。
+11. 影片完成後製作同步中文字幕，確認影片不超過 6 分鐘。
+12. 建立 AI Tutor，測試至少 2 題能指向影片時間點的問題，並把結果補入 `submission.md`。
 
 ### 個人化建議規則
 

@@ -1,5 +1,5 @@
 {
-  "input_file": "sample-data/weekly_diet_log.csv",
+  "input_file": "sample-data\\weekly_diet_log.csv",
   "total_input_rows": 23,
   "valid_rows": 20,
   "unit_converted_count": 5,
