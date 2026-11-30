@@ -27,18 +27,26 @@ const schema = {
   type: 'object',
   additionalProperties: false,
   properties: {
+    mode: { type: 'string', enum: ['product', 'label', 'barcode'] },
     item_name: { type: 'string' },
-    kcal: { type: 'number', minimum: 0 },
-    protein_g: { type: 'number', minimum: 0 },
-    fat_g: { type: 'number', minimum: 0 },
-    carbs_g: { type: 'number', minimum: 0 },
-    sugar_g: { type: 'number', minimum: 0 },
-    fiber_g: { type: 'number', minimum: 0 },
-    vegetable_servings: { type: 'number', minimum: 0 },
+    brand: { type: 'string' },
+    serving_size_g: { type: ['number', 'null'], minimum: 0 },
+    servings_per_package: { type: ['number', 'null'], minimum: 0 },
+    kcal: { type: ['number', 'null'], minimum: 0 },
+    protein_g: { type: ['number', 'null'], minimum: 0 },
+    fat_g: { type: ['number', 'null'], minimum: 0 },
+    saturated_fat_g: { type: ['number', 'null'], minimum: 0 },
+    carbs_g: { type: ['number', 'null'], minimum: 0 },
+    sugar_g: { type: ['number', 'null'], minimum: 0 },
+    sodium_mg: { type: ['number', 'null'], minimum: 0 },
+    fiber_g: { type: ['number', 'null'], minimum: 0 },
+    vegetable_servings: { type: ['number', 'null'], minimum: 0 },
     confidence: { type: 'number', minimum: 0, maximum: 1 },
-    notes: { type: 'string' }
+    notes: { type: 'string' },
+    nutrition_source: { type: 'string', enum: ['nutrition_label', 'database_candidate', 'ai_estimate'] },
+    uncertain_fields: { type: 'array', items: { type: 'string' } }
   },
-  required: ['item_name', 'kcal', 'protein_g', 'fat_g', 'carbs_g', 'sugar_g', 'fiber_g', 'vegetable_servings', 'confidence', 'notes']
+  required: ['mode', 'item_name', 'brand', 'serving_size_g', 'servings_per_package', 'kcal', 'protein_g', 'fat_g', 'saturated_fat_g', 'carbs_g', 'sugar_g', 'sodium_mg', 'fiber_g', 'vegetable_servings', 'confidence', 'notes', 'nutrition_source', 'uncertain_fields']
 };
 
 module.exports = async (req, res) => {
@@ -59,7 +67,13 @@ module.exports = async (req, res) => {
 
     const itemHint = typeof body.item_name === 'string' ? body.item_name.trim().slice(0, 120) : '';
     const portionHint = typeof body.portion === 'string' ? body.portion.trim().slice(0, 120) : '';
+    const mode = ['product', 'label', 'barcode'].includes(body.mode) ? body.mode : 'product';
     const correction = itemHint || portionHint ? `使用者補充修正：品名「${itemHint || '未提供'}」，實際份量「${portionHint || '未提供'}」。請以這些修正重新估算，不要沿用與修正矛盾的原判斷。` : '使用者尚未提供修正提示。';
+    const task = mode === 'label'
+      ? '這是營養標示照片。請先在圖片內旋轉、定位並放大營養標示表格，只讀取看得清楚的欄位。每個欄位看不清楚就填 null 並放入 uncertain_fields，絕對不要猜數字。nutrition_source 必須是 nutrition_label。'
+      : mode === 'barcode'
+        ? '這是條碼照片。請讀取條碼附近可見的品牌與品名。無法可靠讀取條碼時不要猜條碼，改用看得到的文字並降低 confidence。nutrition_source 只能在確實看到營養標示時使用 nutrition_label，否則使用 database_candidate 或 ai_estimate。'
+        : '這是商品正面照片。請辨識完整品牌與品名，優先提供可用於食品資料庫搜尋的文字。不要只依外觀猜熱量，若看不到營養標示請使用 ai_estimate 並降低 confidence。';
     const openai = await fetch(`${CGU_BASE_URL}/responses`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${CGU_API_KEY}`, 'Content-Type': 'application/json' },
@@ -69,8 +83,8 @@ module.exports = async (req, res) => {
         temperature: 0.1,
         max_output_tokens: 450,
         input: [{ role: 'user', content: [
-          { type: 'input_text', text: `快速分析這張台灣食物或飲料照片。看得到營養標示就優先讀取並換算實際吃的份量，看不到就用常見份量估算並降低 confidence。${correction}只回傳 JSON，notes 限 30 字內，說明是標示值或估算值。不要做醫療診斷。` },
-          { type: 'input_image', image_url: body.image_data, detail: 'low' }
+          { type: 'input_text', text: `${task}${correction}只回傳 JSON。營養標示模式要完整逐欄擷取熱量、蛋白質、脂肪、飽和脂肪、碳水、糖、鈉、膳食纖維、每份重量與每包份數。notes 限 60 字，說明讀取限制。不要做醫療診斷。` },
+          { type: 'input_image', image_url: body.image_data, detail: mode === 'label' ? 'high' : 'auto' }
         ] }],
         text: { format: { type: 'json_schema', name: 'nutrition_result', strict: true, schema } }
       })

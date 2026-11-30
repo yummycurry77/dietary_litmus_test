@@ -1,4 +1,4 @@
-item_name,category,unit_type,base_amount,kcal,protein_g,fat_g,carbs_g,sugar_g,source
+﻿item_name,category,unit_type,base_amount,kcal,protein_g,fat_g,carbs_g,sugar_g,source
 7-11 紐奧良風味鮮蔬烤雞三明治,超商鮮食,per_serving,1,248.0,14.2,7.5,31.0,4.2,7-11官網營養標示
 7-11 鮪魚御飯糰,超商鮮食,per_serving,1,215.0,5.8,4.2,38.5,1.5,7-11官網營養標示
 7-11 雙拼炸雞排便當,超商鮮食,per_serving,1,885.0,32.0,36.5,107.0,8.2,7-11官網營養標示
@@ -17,3 +17,4 @@ item_name,category,unit_type,base_amount,kcal,protein_g,fat_g,carbs_g,sugar_g,so
 清心福全 優多綠茶(半糖大杯),手搖飲,per_serving,1,310.0,2.1,0.5,74.5,51.0,清心福全官網營養標示
 麻古茶坊 芝芝金萱雙Q(微糖大杯),手搖飲,per_serving,1,438.0,4.5,12.0,78.0,44.0,麻古茶坊官網營養標示
 超商高纖代糖機能飲,超商飲品,per_serving,1,110.0,2.0,1.0,45.0,1.5,包裝營養標示(含膳食纖維與赤藻糖醇)
+全家 菠菜牛肉蛋拌飯,超商鮮食,per_serving,1,471.0,20.4,13.3,67.3,6.7,使用者營養標示照片（待官方來源核對）

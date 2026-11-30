@@ -9,6 +9,7 @@
 - 執行 `python scripts/package_submission.py`，產生 `submission/dietary_litmus_test_skill.zip`。
 - ZIP 必須包含 `SKILL.md`、`agents/`、`scripts/`、`references/`、`sample-data/`、`README.md`、`test-report.md` 和輸出檔案。
 - ZIP 不得包含 `.git`、`.env`、API Key、姓名、學號、Email 或本機絕對路徑。
+- Skill 文件需說明三種照片模式：商品正面由 Agent 1 查資料庫，營養標示逐欄讀取，條碼／包裝文字用來協助匹配。
 
 ## 交付物二 PDF 測試報告
 

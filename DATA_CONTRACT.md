@@ -36,9 +36,11 @@ Agent 1 產生的網站中繼欄位如下。這些欄位用來讓照片分析和
 | `ai_item_name` | 文字或空白 | Agent 1，AI 從照片擷取的原始品名 |
 | `portion_text` | 文字或空白 | Agent 1，AI 或使用者提供的份量描述 |
 | `db_item_name` | 文字或空白 | Agent 1，營養資料庫匹配到的品項 |
-| `db_match_status` | `MATCHED`、`UNMATCHED`、`USER_CONFIRMED` | Agent 1，資料庫匹配結果 |
+| `db_match_status` | `MATCHED`、`PARTIAL_MATCH`、`UNMATCHED` | Agent 1，資料庫匹配結果 |
 | `db_source` | 文字或空白 | Agent 1，資料庫來源與版本 |
 | `db_match_confidence` | 0 至 1 或空白 | Agent 1，品項匹配信心 |
+
+照片分析欄位：`mode` 為 `product`、`label` 或 `barcode`；`nutrition_source` 為 `nutrition_label`、`database_candidate` 或 `ai_estimate`；`uncertain_fields` 列出營養標示中看不清楚的欄位。`label` 模式不得用估算值填補不清楚的欄位。
 
 網站的 Agent 1 API 入口是 `/api/match-food`。它讀取 `references/food_nutrition_db.csv`，先做品名完全匹配，再做部分匹配，回傳 `MATCHED`、`PARTIAL_MATCH` 或 `UNMATCHED`。部分匹配只提供候選資料，不會自動覆蓋 AI 結果，仍需使用者確認。
 

@@ -47,7 +47,9 @@ module.exports = async (req, res) => {
         carbs_g: Number(partial.carbs_g),
         sugar_g: Number(partial.sugar_g)
       },
-      note: exact ? '已找到資料庫完全匹配品項。' : '找到可能相符品項，請確認品牌與份量。'
+      note: exact
+        ? (partial.source.includes('待官方來源核對') ? '找到完全匹配品項，但資料來源仍需官方資料核對。' : '已找到資料庫完全匹配品項。')
+        : '找到可能相符品項，請確認品牌與份量。'
     });
   } catch (error) {
     return send(res, 500, { error: error.message || '資料庫比對失敗。' });

@@ -128,12 +128,14 @@
     <dialog id="photoDialog">
       <form method="dialog" id="photoForm" class="manual-form">
         <div class="panel-title-row"><div><p class="section-kicker">AI 圖片分析</p><h3>確認分析結果</h3></div><button type="button" aria-label="關閉圖片分析視窗" class="close-button" id="photoClose">×</button></div>
-        <img id="photoPreview" class="photo-preview" alt="待確認的食物照片" />
+        <div class="photo-preview-wrap"><img id="photoPreview" class="photo-preview" alt="待確認的食物照片" /><button type="button" class="button button-tertiary photo-rotate" id="photoRotateButton">旋轉照片 90°</button></div>
+        <label>分析方式<select name="analysis_mode" id="photoAnalysisMode"><option value="product">商品正面：辨識品牌與品名</option><option value="label">營養標示：逐欄讀取數值</option><option value="barcode">條碼／包裝文字：協助查找品項</option></select></label>
         <p id="photoStatus" class="dialog-copy">支援食物、飲料和營養標示照片。照片會送到 AI 分析服務，請確認份量與數字後再加入。</p><p id="photoMeta" class="photo-meta"></p>
         <label>品項名稱<input name="item_name" required placeholder="例如：全麥堅果吐司" /></label><label>份量說明（選填）<input name="portion" placeholder="例如：1 盒、半杯、吃完整份" /></label>
         <div class="form-row"><label>餐別<select name="meal_type"><option>早餐</option><option>午餐</option><option>晚餐</option><option>點心</option><option>飲料</option></select></label><label>日期<input name="date" type="date" required /></label></div>
         <div class="form-row"><label>熱量 kcal（可修正）<input name="kcal" type="number" min="0" placeholder="請確認或填寫" /></label><label>總糖 g（可修正）<input name="sugar_g" type="number" min="0" placeholder="請確認或填寫" /></label></div>
         <div class="form-row"><label>蛋白質 g<input name="protein_g" type="number" min="0" value="0" /></label><label>脂肪 g<input name="fat_g" type="number" min="0" value="0" /></label></div>
+        <div class="form-row"><label>飽和脂肪 g<input name="saturated_fat_g" type="number" min="0" value="0" /></label><label>鈉 mg<input name="sodium_mg" type="number" min="0" value="0" /></label></div>
         <div class="form-row"><label>膳食纖維 g<input name="fiber_g" type="number" min="0" value="0" /></label><label>蔬菜份數<input name="vegetable_servings" type="number" min="0" value="0" /></label></div>
         <label>碳水化合物 g<input name="carbs_g" type="number" min="0" value="0" /></label>
         <button type="button" class="button button-secondary full-button retry-button" id="photoRetry" hidden>重新分析照片</button><button type="button" class="button button-secondary full-button retry-button" id="photoRefineButton" hidden>用修改後的品名與份量再分析</button><button class="button button-primary full-button" id="photoSubmitButton" value="default">確認並加入報告</button>
