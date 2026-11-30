@@ -16,6 +16,8 @@
 
 ## 2. 解說影片
 
+拍攝講稿與畫面清單請依 repository 的 `VIDEO_SCRIPT.md`。它已把 Agent 1 的 AI／資料庫流程、Agent 2 統計、Agent 3 覆核、網站操作和 A／B／C 測試排成五分鐘版本。
+
 | 項目 | 紀錄 |
 |---|---|
 | YouTube 連結 | 待由組員四補上 |

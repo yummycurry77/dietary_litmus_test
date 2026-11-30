@@ -9,7 +9,7 @@ from pathlib import Path
 
 INCLUDE = [
     "SKILL.md", "README.md", "DATA_CONTRACT.md", "CONTRIBUTING.md",
-    "TEAM_WORK_PLAN.md", "DELIVERABLES.md", "test-report.md", "submission.md",
+    "TEAM_WORK_PLAN.md", "DELIVERABLES.md", "VIDEO_SCRIPT.md", "test-report.md", "submission.md",
     "agents", "scripts", "references", "sample-data", "output",
 ]
 EXCLUDE_NAMES = {".git", "__pycache__", ".env"}
