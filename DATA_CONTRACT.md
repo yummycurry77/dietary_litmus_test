@@ -40,6 +40,8 @@ Agent 1 產生的網站中繼欄位如下。這些欄位用來讓照片分析和
 | `db_source` | 文字或空白 | Agent 1，資料庫來源與版本 |
 | `db_match_confidence` | 0 至 1 或空白 | Agent 1，品項匹配信心 |
 
+網站的 Agent 1 API 入口是 `/api/match-food`。它讀取 `references/food_nutrition_db.csv`，先做品名完全匹配，再做部分匹配，回傳 `MATCHED`、`PARTIAL_MATCH` 或 `UNMATCHED`。部分匹配只提供候選資料，不會自動覆蓋 AI 結果，仍需使用者確認。
+
 `references/food_nutrition_db.csv` 是 Agent 1 的唯一營養知識庫。Agent 2 不讀取或修改這個檔案。Agent 3 只讀取 Agent 1 已交接的數值，並使用 `references/smart_swap_guide.md` 這個建議知識庫，不重新做品項匹配。
 
 `source_type=ai_image` 或 `ai_video` 的資料必須先進入待確認狀態。未確認資料不可交給 Agent 2 統計；若 AI 分析結果被修改，網站要保留修改後的數值和來源標記。AI API 金鑰只能放在後端環境變數。
@@ -57,6 +59,12 @@ Agent 1 產生的網站中繼欄位如下。這些欄位用來讓照片分析和
 | `actual_carbs_g` | g | 實際攝取碳水化合物 |
 | `actual_sugar_g` | g | 實際攝取糖分 |
 | `status_flag` | - | `OK`、`MISSING_FILLED`、`EXCLUDED_UNRESOLVABLE_MISSING` 或 `EXCLUDED_ANOMALY` |
+| `source_type` | - | `ai_image`、`manual`、`csv` 或 `database` |
+| `user_confirmed` | 布林文字 | 使用者是否已確認資料 |
+| `db_match_status` | - | `MATCHED`、`PARTIAL_MATCH` 或 `UNMATCHED` |
+| `db_item_name` | 文字 | Agent 1 匹配到的資料庫品名 |
+| `db_source` | 文字 | 匹配品項的資料來源 |
+| `db_match_confidence` | 0 至 1 | Agent 1 品項匹配信心 |
 | `audit_note` | 文字 | 換算、補值或排除原因 |
 
 有效統計列為 `OK` 和 `MISSING_FILLED`。排除列仍保留在輸出檔，數值設為 0 並以 `audit_note` 說明，方便追溯原始資料。

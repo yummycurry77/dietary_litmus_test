@@ -4,7 +4,7 @@
 作為流程最後一關的覆核與建議角色，負責驗證 Agent 1 標準化後的數值是否「對得起來」：以 Atwater 公式反推理論熱量、比對標示熱量、判定 `PASS`／`WARNING`，再使用已整理好的 `references/smart_swap_guide.md` 產出替換建議。Agent 3 不重新呼叫圖片分析、不查詢 `food_nutrition_db.csv`、不補值、不改寫其他 Agent 的輸出欄位。
 
 ## 2. 輸入資料與參考資源
-- **標準化資料**：`output/cleaned_diet_log.csv`（Agent 1 產出，固定 10 欄）。
+- **標準化資料**：`output/cleaned_diet_log.csv`（Agent 1 產出，包含營養數值與資料庫追溯欄位）。
 - **品質報告**：`output/agent1_quality_report.json`（用於筆數追溯與排除列說明）。
 - **判定門檻**：`references/thresholds.yml` → `formula_audit.relative_error_warning`（目前 `0.20`，即 20%）與 `swap_trigger`（替換建議觸發條件）。
 - **建議知識庫**：`references/smart_swap_guide.md`（品項級替換表、差異成因表、通則）。這是 Agent 3 唯一使用的建議資料，不負責營養標示匹配。

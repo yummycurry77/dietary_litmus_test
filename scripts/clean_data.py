@@ -36,6 +36,19 @@ def check_anomaly(values: dict, base_amount: float, actual_amount: float) -> tup
     return False, ""
 
 
+def provenance(row: dict, item_name: str, ref_db: dict) -> dict:
+    matched = item_name in ref_db
+    reference = ref_db.get(item_name, {})
+    return {
+        "source_type": row.get("source_type", "csv").strip() or "csv",
+        "user_confirmed": row.get("user_confirmed", "true").strip().lower(),
+        "db_match_status": "MATCHED" if matched else "UNMATCHED",
+        "db_item_name": item_name if matched else "",
+        "db_source": reference.get("source", ""),
+        "db_match_confidence": 1.0 if matched else 0.0,
+    }
+
+
 def clean_diet_log(log_path: str, db_path: str, out_csv_path: str, out_report_path: str) -> None:
     ref_db = load_reference_db(db_path)
     cleaned_rows = []
@@ -90,6 +103,7 @@ def clean_diet_log(log_path: str, db_path: str, out_csv_path: str, out_report_pa
                         "actual_carbs_g": 0.0,
                         "actual_sugar_g": 0.0,
                         "status_flag": "EXCLUDED_UNRESOLVABLE_MISSING",
+                        **provenance(row, item_name, ref_db),
                         "audit_note": msg
                     })
                     continue
@@ -113,6 +127,7 @@ def clean_diet_log(log_path: str, db_path: str, out_csv_path: str, out_report_pa
                     "actual_carbs_g": 0.0,
                     "actual_sugar_g": 0.0,
                     "status_flag": "EXCLUDED_ANOMALY",
+                    **provenance(row, item_name, ref_db),
                     "audit_note": msg
                 })
                 continue
@@ -134,6 +149,7 @@ def clean_diet_log(log_path: str, db_path: str, out_csv_path: str, out_report_pa
                 "actual_carbs_g": round(parsed_vals["carbs_g"] * multiplier, 1),
                 "actual_sugar_g": round(parsed_vals["sugar_g"] * multiplier, 1),
                 "status_flag": status_flag,
+                **provenance(row, item_name, ref_db),
                 "audit_note": "；".join(notes) if notes else "正常通過"
             })
 
@@ -141,7 +157,8 @@ def clean_diet_log(log_path: str, db_path: str, out_csv_path: str, out_report_pa
     out_fields = [
         "date", "meal_type", "item_name",
         "actual_kcal", "actual_protein_g", "actual_fat_g", "actual_carbs_g", "actual_sugar_g",
-        "status_flag", "audit_note"
+        "status_flag", "source_type", "user_confirmed", "db_match_status", "db_item_name",
+        "db_source", "db_match_confidence", "audit_note"
     ]
     with open(out_csv_path, mode="w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=out_fields)

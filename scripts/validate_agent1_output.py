@@ -36,6 +36,12 @@ OUTPUT_COLUMNS = {
     "actual_carbs_g",
     "actual_sugar_g",
     "status_flag",
+    "source_type",
+    "user_confirmed",
+    "db_match_status",
+    "db_item_name",
+    "db_source",
+    "db_match_confidence",
     "audit_note",
 }
 VALID_FLAGS = {"OK", "MISSING_FILLED"}
@@ -108,6 +114,14 @@ def main() -> int:
             for column in numeric_columns:
                 if float(row[column]) != 0:
                     errors.append(f"excluded row {line_number} has non-zero {column}")
+        if row.get("db_match_status") not in {"MATCHED", "PARTIAL_MATCH", "UNMATCHED"}:
+            errors.append(f"output row {line_number} has invalid db_match_status")
+        try:
+            confidence = float(row.get("db_match_confidence", ""))
+            if not 0 <= confidence <= 1:
+                errors.append(f"output row {line_number} has invalid db_match_confidence")
+        except (TypeError, ValueError):
+            errors.append(f"output row {line_number} has non-numeric db_match_confidence")
 
     if errors:
         print("[Agent 1 contract] FAILED")

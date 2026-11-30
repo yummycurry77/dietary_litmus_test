@@ -28,7 +28,9 @@
 
 ## 4. 輸出與交接介面（Handoff Protocol）
 - **交接檔案 1（給 Agent 2）**：`output/cleaned_diet_log.csv`
-  - 固定欄位：`date, meal_type, item_name, actual_kcal, actual_protein_g, actual_fat_g, actual_carbs_g, actual_sugar_g, status_flag, audit_note`
+  - 核心欄位：`date, meal_type, item_name, actual_kcal, actual_protein_g, actual_fat_g, actual_carbs_g, actual_sugar_g, status_flag, audit_note`
+  - 追溯欄位：`source_type, user_confirmed, db_match_status, db_item_name, db_source, db_match_confidence`
   - Agent 2 計算每日熱量與 PFC 時，僅加總 `status_flag` 為 `OK` 或 `MISSING_FILLED` 的有效列。
+  - 交接檔另外包含 `source_type`、`user_confirmed`、`db_match_status`、`db_item_name`、`db_source` 和 `db_match_confidence`，讓後續角色能追溯資料來源，但不重新執行匹配。
 - **交接檔案 2（給 Agent 3 與最終報告）**：`output/agent1_quality_report.json`
   - 記錄總輸入筆數、有效筆數、單位換算筆數、缺值補齊筆數及排除異常明細。

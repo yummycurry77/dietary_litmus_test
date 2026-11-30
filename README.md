@@ -37,7 +37,7 @@
 python -m http.server 8000 --directory web
 ```
 
-然後開啟 <http://localhost:8000>。第一次開啟會要求輸入身高、體重、年齡、性別、活動量和目標，資料會保存在瀏覽器並用於估算建議攝取量。手動輸入和 CSV 會直接保存；照片會先縮小後送到 `/api/analyze-image`，回傳結果仍需使用者確認才會加入。正式環境的 CGU API 金鑰必須放在後端環境變數，不能放進 `web/app.js`。
+然後開啟 <http://localhost:8000>。第一次開啟會要求輸入身高、體重、年齡、性別、活動量和目標，資料會保存在瀏覽器並用於估算建議攝取量。手動輸入和 CSV 會直接保存；照片會先縮小後由 Agent 1 送到 `/api/analyze-image`，再送到 `/api/match-food` 比對營養資料庫，回傳結果仍需使用者確認才會加入。正式環境的 CGU API 金鑰必須放在後端環境變數，不能放進 `web/app.js`。
 
 ## 啟用正式圖片分析 API
 
