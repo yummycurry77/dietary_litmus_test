@@ -25,10 +25,15 @@ const validCode = (value) => /^\d{4}$/.test(String(value || ''));
 const codeHash = (code) => crypto.createHash('sha256').update(`${ACCOUNT_CODE_SALT}:${code}`).digest('hex');
 const headers = { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`, 'Content-Type': 'application/json' };
 const tableUrl = `${SUPABASE_URL}/rest/v1/diet_accounts`;
+const supabaseError = async (response, fallback) => {
+  let detail = '';
+  try { const body = await response.json(); detail = body.message || body.error || body.hint || ''; } catch { detail = ''; }
+  return `${fallback}（Supabase HTTP ${response.status}${detail ? `：${detail.slice(0, 160)}` : ''}）`;
+};
 
 const queryAccount = async (code) => {
   const response = await fetch(`${tableUrl}?code_hash=eq.${codeHash(code)}&select=id,records,profile,insight`, { headers });
-  if (!response.ok) throw new Error('雲端帳號查詢失敗。');
+  if (!response.ok) throw new Error(await supabaseError(response, '雲端帳號查詢失敗'));
   const rows = await response.json();
   return rows[0] || null;
 };
@@ -38,7 +43,7 @@ const createAccount = async () => {
     const code = String(crypto.randomInt(0, 10000)).padStart(4, '0');
     const response = await fetch(tableUrl, { method: 'POST', headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify({ code_hash: codeHash(code), records: [], profile: null, insight: null }) });
     if (response.ok) return code;
-    if (response.status !== 409) throw new Error('雲端帳號建立失敗。');
+    if (response.status !== 409) throw new Error(await supabaseError(response, '雲端帳號建立失敗'));
   }
   throw new Error('暫時無法產生新的個人代碼，請稍後再試。');
 };
@@ -57,7 +62,7 @@ module.exports = async (req, res) => {
     if (body.action === 'save') {
       const records = Array.isArray(body.records) ? body.records.slice(0, 5000) : [];
       const response = await fetch(`${tableUrl}?code_hash=eq.${codeHash(body.code)}`, { method: 'PATCH', headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify({ records, profile: body.profile || null, insight: body.insight || null, updated_at: new Date().toISOString() }) });
-      if (!response.ok) throw new Error('雲端紀錄儲存失敗。');
+      if (!response.ok) throw new Error(await supabaseError(response, '雲端紀錄儲存失敗'));
       return send(res, 200, { ok: true });
     }
     return send(res, 400, { error: '不支援的帳號操作。' });
