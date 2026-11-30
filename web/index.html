@@ -118,10 +118,10 @@
         <div class="panel-title-row"><div><p class="section-kicker">手動輸入</p><h3>新增一筆飲食</h3></div><button type="button" aria-label="關閉手動輸入視窗" class="close-button" id="manualClose">×</button></div>
         <label>品項名稱<input name="item_name" required placeholder="例如：全麥堅果吐司" /></label><label>份量說明（選填）<input name="portion" placeholder="例如：1 盒、半杯、吃完整份" /></label>
         <div class="form-row"><label>餐別<select name="meal_type"><option>早餐</option><option>午餐</option><option>晚餐</option><option>點心</option><option>飲料</option></select></label><label>日期<input name="date" type="date" required /></label></div>
-        <div class="form-row"><label>熱量 kcal（選填）<input name="kcal" type="number" min="0" placeholder="不知道可先留白" /></label><label>總糖 g（選填）<input name="sugar_g" type="number" min="0" placeholder="不知道可先留白" /></label></div>
-        <div class="form-row"><label>蛋白質 g<input name="protein_g" type="number" min="0" value="0" /></label><label>脂肪 g<input name="fat_g" type="number" min="0" value="0" /></label></div>
-        <div class="form-row"><label>膳食纖維 g<input name="fiber_g" type="number" min="0" value="0" /></label><label>蔬菜份數<input name="vegetable_servings" type="number" min="0" value="0" /></label></div>
-        <label>碳水化合物 g<input name="carbs_g" type="number" min="0" value="0" /></label>
+        <div class="form-row"><label>熱量 kcal（選填）<input name="kcal" type="number" placeholder="不知道可先留白" /></label><label>總糖 g（選填）<input name="sugar_g" type="number" placeholder="不知道可先留白" /></label></div>
+        <div class="form-row"><label>蛋白質 g<input name="protein_g" type="number" value="0" /></label><label>脂肪 g<input name="fat_g" type="number" value="0" /></label></div>
+        <div class="form-row"><label>膳食纖維 g<input name="fiber_g" type="number" value="0" /></label><label>蔬菜份數<input name="vegetable_servings" type="number" value="0" /></label></div>
+        <label>碳水化合物 g<input name="carbs_g" type="number" value="0" /></label>
         <button class="button button-primary full-button" value="default">儲存並加入報告</button>
       </form>
     </dialog>
@@ -133,11 +133,11 @@
         <p id="photoStatus" class="dialog-copy">支援食物、飲料和營養標示照片。照片會送到 AI 分析服務，請確認份量與數字後再加入。</p><p id="photoMeta" class="photo-meta"></p>
         <label>品項名稱<input name="item_name" required placeholder="例如：全麥堅果吐司" /></label><label>份量說明（選填）<input name="portion" placeholder="例如：1 盒、半杯、吃完整份" /></label>
         <div class="form-row"><label>餐別<select name="meal_type"><option>早餐</option><option>午餐</option><option>晚餐</option><option>點心</option><option>飲料</option></select></label><label>日期<input name="date" type="date" required /></label></div>
-        <div class="form-row"><label>熱量 kcal（可修正）<input name="kcal" type="number" min="0" placeholder="請確認或填寫" /></label><label>總糖 g（可修正）<input name="sugar_g" type="number" min="0" placeholder="請確認或填寫" /></label></div>
-        <div class="form-row"><label>蛋白質 g<input name="protein_g" type="number" min="0" value="0" /></label><label>脂肪 g<input name="fat_g" type="number" min="0" value="0" /></label></div>
-        <div class="form-row"><label>飽和脂肪 g<input name="saturated_fat_g" type="number" min="0" value="0" /></label><label>鈉 mg<input name="sodium_mg" type="number" min="0" value="0" /></label></div>
-        <div class="form-row"><label>膳食纖維 g<input name="fiber_g" type="number" min="0" value="0" /></label><label>蔬菜份數<input name="vegetable_servings" type="number" min="0" value="0" /></label></div>
-        <label>碳水化合物 g<input name="carbs_g" type="number" min="0" value="0" /></label>
+        <div class="form-row"><label>熱量 kcal（可修正）<input name="kcal" type="number" placeholder="請確認或填寫" /></label><label>總糖 g（可修正）<input name="sugar_g" type="number" placeholder="請確認或填寫" /></label></div>
+        <div class="form-row"><label>蛋白質 g<input name="protein_g" type="number" value="0" /></label><label>脂肪 g<input name="fat_g" type="number" value="0" /></label></div>
+        <div class="form-row"><label>飽和脂肪 g<input name="saturated_fat_g" type="number" value="0" /></label><label>鈉 mg<input name="sodium_mg" type="number" value="0" /></label></div>
+        <div class="form-row"><label>膳食纖維 g<input name="fiber_g" type="number" value="0" /></label><label>蔬菜份數<input name="vegetable_servings" type="number" value="0" /></label></div>
+        <label>碳水化合物 g<input name="carbs_g" type="number" value="0" /></label>
         <button type="button" class="button button-secondary full-button retry-button" id="photoRetry" hidden>重新分析照片</button><button type="button" class="button button-secondary full-button retry-button" id="photoRefineButton" hidden>用修改後的品名與份量再分析</button><button class="button button-primary full-button" id="photoSubmitButton" value="default">確認並加入報告</button>
       </form>
     </dialog>
