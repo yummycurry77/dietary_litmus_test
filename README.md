@@ -12,9 +12,9 @@
 
 ```text
 原始飲食紀錄
-  -> Agent 1 標示標準化
+  -> Agent 1 AI 輸入擷取、食品資料庫比對與標示標準化
   -> Agent 2 飲食結構分析
-  -> Agent 3 公式覆核與建議
+  -> Agent 3 公式覆核與個人化建議
   -> 品質檢查
   -> 診斷報告
 ```
@@ -143,7 +143,7 @@ python scripts/validate_agent1_output.py
 
 ## 資料來源
 
-`references/food_nutrition_db.csv` 是本專案的示範基準資料，來源欄位記錄每筆資料的公開標示或資料庫來源。正式報告應保留來源網址、擷取日期與資料版本；若使用模擬資料，必須在報告中明確註明。
+`references/food_nutrition_db.csv` 是 Agent 1 使用的唯一營養知識庫，來源欄位記錄每筆資料的公開標示或資料庫來源。它負責照片品項匹配、標準份量換算和缺值補齊。Agent 2 不重新查詢這個資料庫。Agent 3 使用 `references/smart_swap_guide.md` 的建議知識庫，不重新修改營養數值。正式報告應保留來源網址、擷取日期與資料版本；若使用模擬資料，必須在報告中明確註明。
 
 ## 觸發測試
 

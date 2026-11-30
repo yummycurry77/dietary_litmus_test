@@ -29,6 +29,19 @@
 | `confidence` | 0 至 1 或空白 | AI 圖片／影片辨識信心值；手動輸入可留空 |
 | `user_confirmed` | 布林值 | 使用者確認前為 `false`，確認後才可進入統計 |
 
+Agent 1 產生的網站中繼欄位如下。這些欄位用來讓照片分析和資料庫匹配可追溯，不取代營養數值欄位。
+
+| 欄位 | 格式 | 負責角色 |
+|---|---|---|
+| `ai_item_name` | 文字或空白 | Agent 1，AI 從照片擷取的原始品名 |
+| `portion_text` | 文字或空白 | Agent 1，AI 或使用者提供的份量描述 |
+| `db_item_name` | 文字或空白 | Agent 1，營養資料庫匹配到的品項 |
+| `db_match_status` | `MATCHED`、`UNMATCHED`、`USER_CONFIRMED` | Agent 1，資料庫匹配結果 |
+| `db_source` | 文字或空白 | Agent 1，資料庫來源與版本 |
+| `db_match_confidence` | 0 至 1 或空白 | Agent 1，品項匹配信心 |
+
+`references/food_nutrition_db.csv` 是 Agent 1 的唯一營養知識庫。Agent 2 不讀取或修改這個檔案。Agent 3 只讀取 Agent 1 已交接的數值，並使用 `references/smart_swap_guide.md` 這個建議知識庫，不重新做品項匹配。
+
 `source_type=ai_image` 或 `ai_video` 的資料必須先進入待確認狀態。未確認資料不可交給 Agent 2 統計；若 AI 分析結果被修改，網站要保留修改後的數值和來源標記。AI API 金鑰只能放在後端環境變數。
 
 ## Agent 1 輸出

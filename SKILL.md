@@ -29,7 +29,7 @@ description: >-
 
 ```text
 使用者資料
-  -> Agent 1 營養標示標準化員
+  -> Agent 1 輸入擷取、資料庫比對與營養標示標準化員
   -> Agent 2 飲食結構分析師
   -> Agent 3 營養公式覆核員
   -> Quality Gate 品質檢查
@@ -42,20 +42,23 @@ description: >-
 
 啟動前先確認請求同時具備飲食資料或可讀取的紀錄，以及營養分析目的。啟動後固定依序交接 Agent 1、Agent 2、Agent 3，不得跳過標準化或品質檢查。若輸入只有餐廳推薦等非營養分析要求，回覆目前 Skill 不處理該請求，不建立虛構的飲食資料。若 AI 圖片結果尚未經使用者確認，視為待確認資料，不得進入 Agent 2 統計。
 
-### Agent 1 營養標示標準化員
+### Agent 1 輸入擷取、資料庫比對與營養標示標準化員
 
-輸入原始飲食紀錄與 `references/food_nutrition_db.csv`，完成：
+輸入使用者照片分析結果、手動輸入或 CSV，以及唯一的營養知識庫 `references/food_nutrition_db.csv`，完成：
 
-1. 將每 100g、每 100ml 或每份的數值依 `actual_amount / base_amount` 換算成實際攝取量。
-2. 檢查熱量、蛋白質、脂肪、碳水化合物和糖分的缺值。
-3. 可由基準資料明確對應的欄位才可補值，並在 `status_flag` 和品質報告中留下來源與欄位紀錄。
-4. 負數、零份量和超出專案合理範圍的資料須隔離；不可直接刪除原始紀錄。
+1. 照片輸入時呼叫 AI 圖片分析，擷取品名、份量、餐別和估算營養值，結果標記為待確認。
+2. 以品名、品牌、類別和份量搜尋 `food_nutrition_db.csv`，回傳資料庫匹配狀態、來源和匹配信心。
+3. 使用資料庫的標準營養值作為優先依據。AI 估算與資料庫不一致時保留兩者，交由使用者確認，不在此階段偷偷覆蓋。
+4. 將每 100g、每 100ml 或每份的數值依 `actual_amount / base_amount` 換算成實際攝取量。
+5. 檢查熱量、蛋白質、脂肪、碳水化合物和糖分的缺值。只有資料庫明確匹配的欄位才可補值。
+6. 使用者修改品名或份量時重新呼叫圖片分析與資料庫匹配，保留修正前後的來源資訊。
+7. 負數、零份量和超出專案合理範圍的資料須隔離，不可直接刪除原始紀錄。
 
 輸出：`output/cleaned_diet_log.csv` 與 `output/agent1_quality_report.json`。
 
 ### Agent 2 飲食結構分析師
 
-只統計 Agent 1 標記為有效的列，完成：
+只統計 Agent 1 已確認且標記為有效的列，完全不重新查資料庫、不修改營養數字，完成：
 
 1. 計算每日熱量與一週每日平均熱量。
 2. 以蛋白質 × 4、碳水化合物 × 4、脂肪 × 9 計算 PFC 熱量占比。
@@ -64,14 +67,15 @@ description: >-
 
 輸出：`output/daily_summary.csv`、`output/weekly_summary.json` 及圖表檔案。
 
-### Agent 3 營養公式覆核員
+### Agent 3 營養公式覆核與個人化建議員
 
-以 Agent 1 的標準化資料和 Agent 2 的統計結果為輸入，完成：
+以 Agent 1 的標準化資料和 Agent 2 的統計結果，以及 `references/smart_swap_guide.md` 建議知識庫為輸入，完成：
 
 1. 逐筆計算理論熱量：`protein_g × 4 + carbs_g × 4 + fat_g × 9`。
 2. 計算理論熱量與標示熱量的差異 kcal 和相對差異百分比。
 3. 使用 `references/thresholds.yml` 的警示門檻產生 `PASS` 或 `WARNING`。此門檻是本專案的資料品質示範設定，不直接宣稱為法規判定。
-4. 對高熱量或高糖品項提供有來源的替換建議，並標明這是一般飲食建議。
+4. 不重新查詢或修改 `food_nutrition_db.csv`，只使用 Agent 1 已交接的數值和 Agent 2 的模式摘要。
+5. 依 `smart_swap_guide.md` 的既有建議產生替換、加購和下一步，並標明這是一般飲食建議。
 
 輸出：`output/final_audit_report.csv` 與 `output/recommendations.md`。
 
