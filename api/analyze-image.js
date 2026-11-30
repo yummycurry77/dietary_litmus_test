@@ -57,6 +57,9 @@ module.exports = async (req, res) => {
     }
     if (body.image_data.length > MAX_IMAGE_CHARS) return send(res, 413, { error: '圖片太大，請重新拍攝或選擇較小的照片。' });
 
+    const itemHint = typeof body.item_name === 'string' ? body.item_name.trim().slice(0, 120) : '';
+    const portionHint = typeof body.portion === 'string' ? body.portion.trim().slice(0, 120) : '';
+    const correction = itemHint || portionHint ? `使用者補充修正：品名「${itemHint || '未提供'}」，實際份量「${portionHint || '未提供'}」。請以這些修正重新估算，不要沿用與修正矛盾的原判斷。` : '使用者尚未提供修正提示。';
     const openai = await fetch(`${CGU_BASE_URL}/responses`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${CGU_API_KEY}`, 'Content-Type': 'application/json' },
@@ -66,7 +69,7 @@ module.exports = async (req, res) => {
         temperature: 0.1,
         max_output_tokens: 450,
         input: [{ role: 'user', content: [
-          { type: 'input_text', text: '快速分析這張台灣食物或飲料照片。看得到營養標示就優先讀取並換算一份，看不到就用常見份量估算並降低 confidence。只回傳 JSON，notes 限 30 字內，說明是標示值或估算值。不要做醫療診斷。' },
+          { type: 'input_text', text: `快速分析這張台灣食物或飲料照片。看得到營養標示就優先讀取並換算實際吃的份量，看不到就用常見份量估算並降低 confidence。${correction}只回傳 JSON，notes 限 30 字內，說明是標示值或估算值。不要做醫療診斷。` },
           { type: 'input_image', image_url: body.image_data, detail: 'low' }
         ] }],
         text: { format: { type: 'json_schema', name: 'nutrition_result', strict: true, schema } }

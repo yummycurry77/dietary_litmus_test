@@ -49,6 +49,7 @@
           <button class="period-tab" role="tab" aria-selected="false" data-period="month">最近 30 天</button>
         </div>
         <button class="profile-chip" id="profileButton"><span class="profile-avatar">身</span><span><b id="profileName">我的檔案</b><small>編輯身體指數</small></span></button>
+        <button class="sync-chip" id="syncButton"><span>☁️</span><span><b id="syncLabel">跨裝置同步</b><small>四位數代碼</small></span></button>
       </section>
       <section class="metric-grid" id="metricGrid"></section>
       </div>
@@ -100,6 +101,16 @@
         <button class="button button-primary full-button" value="default">儲存身體指數</button><button type="button" class="text-button profile-later" id="profileLater">先跳過，之後再設定</button>
       </form>
     </dialog>
+    <dialog id="accountDialog">
+      <form method="dialog" id="accountForm" class="manual-form account-form">
+        <div class="panel-title-row"><div><p class="section-kicker">跨裝置同步</p><h3>用四位數代碼帶走紀錄</h3></div><button type="button" aria-label="關閉同步視窗" class="close-button" id="accountClose">×</button></div>
+        <p class="dialog-copy">建立代碼後，你可以在手機和電腦輸入同一組代碼，讀取同一份飲食紀錄。代碼請自行保存。</p>
+        <label>我的四位數代碼<input name="code" id="accountCodeInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="例如 0427" /></label>
+        <p class="field-help" id="accountStatus">還沒有代碼嗎？可以先建立一組。</p>
+        <div class="account-actions"><button type="button" class="button button-secondary" id="accountCreateButton">建立新代碼</button><button type="submit" class="button button-primary" value="default">載入我的紀錄</button></div>
+        <p class="account-warning">知道代碼的人可以讀取與修改資料，請不要公開分享。</p>
+      </form>
+    </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <dialog id="manualDialog">
@@ -125,7 +136,7 @@
         <div class="form-row"><label>蛋白質 g<input name="protein_g" type="number" min="0" value="0" /></label><label>脂肪 g<input name="fat_g" type="number" min="0" value="0" /></label></div>
         <div class="form-row"><label>膳食纖維 g<input name="fiber_g" type="number" min="0" value="0" /></label><label>蔬菜份數<input name="vegetable_servings" type="number" min="0" value="0" /></label></div>
         <label>碳水化合物 g<input name="carbs_g" type="number" min="0" value="0" /></label>
-        <button type="button" class="button button-secondary full-button retry-button" id="photoRetry" hidden>重新分析照片</button><button class="button button-primary full-button" id="photoSubmitButton" value="default">確認並加入報告</button>
+        <button type="button" class="button button-secondary full-button retry-button" id="photoRetry" hidden>重新分析照片</button><button type="button" class="button button-secondary full-button retry-button" id="photoRefineButton" hidden>用修改後的品名與份量再分析</button><button class="button button-primary full-button" id="photoSubmitButton" value="default">確認並加入報告</button>
       </form>
     </dialog>
     <script src="app.js"></script>
