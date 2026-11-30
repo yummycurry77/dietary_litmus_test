@@ -43,7 +43,7 @@ def main() -> int:
     table.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#245b43")), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white), ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#c9d8ce")), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("RIGHTPADDING", (0, 0), (-1, -1), 6)]))
     story.extend([table, Spacer(1, 6)])
     story.append(Paragraph("A／B／C 圖片測試", styles["TCHeading"]))
-    for text in ["A 奶綠照片：光線清楚時可辨識奶綠並完成熱量分析。證據為網站分析結果和影片 A 段落。", "B 油飯照片：初次可能誤判為白飯雞腿便當，使用者修改品名為油飯後重新分析熱量。證據為修改前後結果和影片 B 段落。", "C 狗狗照片：系統說明不是可分析的食物，拒絕產生營養數字，也不建立飲食紀錄。證據為拒答畫面和影片 C 段落。"]:
+    for text in ["A 奶綠照片：光線清楚時可辨識奶綠並完成熱量分析。證據為網站分析結果和影片 A 段落。", "B 油飯照片：初次可能誤判為白飯雞腿便當，使用者修改品名為油飯後重新分析熱量。證據為修改前後結果和影片 B 段落。", "C 白板筆畫的班導教授照片：系統說明不是可分析的食物，拒絕產生營養數字，也不建立飲食紀錄。證據為拒答畫面和影片 C 段落。"]:
         story.append(Paragraph("• " + inline(text), styles["TCBody"]))
     story.append(Paragraph("證據與限制", styles["TCHeading"]))
     story.append(Paragraph("完整三角色執行紀錄位於 output/skill-run.log，圖片案例的預期、實際結果和證據位置位於 test-report.md。影片拍攝後需補上 A／B／C 的實際秒數。網站的 AI 圖片結果在使用者確認前不進入統計。專案輸出是資料品質與一般飲食資訊，不是醫療診斷。", styles["TCBody"]))
