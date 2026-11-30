@@ -14,9 +14,9 @@
           <p class="eyebrow">DIETARY LITMUS TEST</p>
           <h1>飲食照妖鏡</h1>
           <p class="hero-copy">把每天的超商與手搖飲，整理成看得懂、做得到的飲食建議。</p>
+          <div class="hero-tip"><span>✨</span> 今天也只要比昨天多記一餐</div>
         </div>
-        <div class="hero-actions">
-        </div>
+        <div class="hero-mascot" aria-hidden="true"><div class="mascot-glow"></div><div class="mascot-face">🍙</div><span class="mascot-tag tag-sugar">糖分</span><span class="mascot-tag tag-protein">蛋白質</span><span class="mascot-tag tag-veggie">蔬菜</span></div>
       </header>
 
       <section class="capture-card">
@@ -35,7 +35,7 @@
         <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
         <input id="galleryInput" type="file" accept="image/*" hidden />
       </section>
-      <section class="empty-state" id="emptyState" hidden><div class="empty-mascot">🍱</div><div><h2>先記錄今天的第一餐</h2><p>拍一張食物或營養標示，AI 會先幫你整理，確認後才會加入紀錄。</p></div><button class="button button-primary" id="emptyPhotoButton">開始拍照</button></section>
+      <section class="empty-state" id="emptyState" hidden><div class="empty-mascot">🍱</div><div><h2>還沒有飲食紀錄</h2><p>沒有紀錄不代表沒有吃，先從今天第一餐開始吧。累積三天後，AI 才能幫你找出飲食線索。</p></div><button class="button button-primary" id="emptyPhotoButton">拍照記錄第一餐</button><button class="button button-secondary empty-manual-button" id="emptyManualButton">手動輸入</button></section>
 
       <div class="overview-block">
       <section class="dashboard-head">
@@ -100,6 +100,7 @@
         <button class="button button-primary full-button" value="default">儲存身體指數</button><button type="button" class="text-button profile-later" id="profileLater">先跳過，之後再設定</button>
       </form>
     </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <dialog id="manualDialog">
       <form method="dialog" id="manualForm" class="manual-form">
